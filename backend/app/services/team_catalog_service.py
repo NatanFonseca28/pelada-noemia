@@ -4,12 +4,15 @@ Os escudos são baixados uma vez e guardados em `media_files` (o CSP do site só
 domínio). PNG vira WEBP sanitizado; SVG é guardado como está e servido com `Content-Security-Policy: sandbox`.
 """
 import asyncio
+import hashlib
 import json
 import logging
 import re
+import urllib.parse
 import urllib.request
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
+from pathlib import Path
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -31,13 +34,20 @@ REQUEST_PAUSE = 6.5  # plano gratuito: 10 requisições por minuto
 # SVG com script, eventos ou conteúdo externo é recusado (fica o escudo gerado pelo app)
 UNSAFE_SVG = re.compile(rb"<script|<foreignObject|\bon[a-z]+\s*=|javascript:|<iframe|xlink:href\s*=\s*[\"']https?:", re.I)
 
+# Escudos dos clubes cadastrados pelo app (Série B, C e estaduais): arquivos do Wikimedia Commons
+# (só licença livre/domínio público), escolhidos em 2026-12 e listados por campeonato e nome do clube.
+COMMONS_CRESTS = Path(__file__).resolve().parent.parent / "data" / "club_crests.json"
+COMMONS_FILE = "https://commons.wikimedia.org/wiki/Special:FilePath/"
+COMMONS_PAUSE = 0.5
+COMMONS_UA = "pelada-noemia/1.0 (https://github.com/NatanFonseca28/pelada-noemia)"
+
 Fetch = Callable[[str, dict[str, str]], Awaitable[bytes]]
 
 
 async def http_get(url: str, headers: dict[str, str]) -> bytes:
     def run() -> bytes:
-        req = urllib.request.Request(url, headers={"User-Agent": "pelada-noemia", **headers})
-        with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 — URLs fixas do football-data.org
+        req = urllib.request.Request(url, headers={"User-Agent": COMMONS_UA, **headers})
+        with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 — URLs fixas (football-data.org e Commons)
             return r.read(MAX_CREST_BYTES * 8)
     return await asyncio.to_thread(run)
 
@@ -133,6 +143,45 @@ class TeamCatalogService:
                 await self._drop_crest(club.crest_path)
                 await self.session.delete(club)
         return len(seen)
+
+    # ---------------------------------------------------------- escudos do Commons
+    async def sync_commons_crests(self) -> int:
+        """Baixa os escudos que faltam nos clubes cadastrados pelo app. Devolve quantos foram gravados."""
+        crests: dict[str, dict[str, str]] = json.loads(COMMONS_CRESTS.read_text(encoding="utf-8"))
+        synced = [code for code, _ in COMPETITIONS if code not in LOCAL]  # vêm do football-data.org
+        # clube grande que também está num estadual (ex.: Flamengo no Carioca) usa o escudo do football-data.org
+        official = {c.name: c.crest_path for c in await self.session.scalars(
+            select(CatalogClub).where(CatalogClub.competition_code.in_(synced), CatalogClub.crest_path.is_not(None)))}
+        rows = list(await self.session.scalars(
+            select(CatalogClub).where(CatalogClub.competition_code.not_in(synced)).order_by(CatalogClub.id)))
+        done = 0
+        for club in rows:
+            if club.name in official and club.crest_url is None:
+                if club.crest_path != official[club.name]:
+                    club.crest_path = official[club.name]
+                    done += 1
+                    await self.session.commit()
+                continue
+            title = crests.get(club.competition_code, {}).get(club.name)
+            if not title:
+                continue
+            url = f"{COMMONS_FILE}{urllib.parse.quote(title.replace(' ', '_'))}?width=256"
+            if club.crest_url == url and club.crest_path:
+                continue
+            # mesmo arquivo em 2 campeonatos (ex.: clube na Série B e no estadual) = um só escudo
+            path = f"crests/commons-{hashlib.sha1(title.encode()).hexdigest()[:16]}.webp"
+            if await self.session.get(MediaFile, path) is None:
+                try:
+                    content = sanitize_image(await self.fetch(url, {}), max_side=256)
+                except Exception:  # escudo é opcional: sem ele, o app desenha o escudo gerado
+                    log.warning("Falha ao baixar escudo %s", title, exc_info=True)
+                    continue
+                self.session.add(MediaFile(path=path, content_type="image/webp", content=content))
+                await asyncio.sleep(self.pause and COMMONS_PAUSE)
+            club.crest_url, club.crest_path = url, path
+            done += 1
+            await self.session.commit()
+        return done
 
     async def _crest(self, club: CatalogClub, url: str | None) -> None:
         if not url or not url.startswith(CREST_HOST):

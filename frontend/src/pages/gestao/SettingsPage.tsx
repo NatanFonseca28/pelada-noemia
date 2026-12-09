@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { ApiError } from '@/api/client'
 import { useSaveSettings, useSettings } from '@/api/queries'
-import { useCompetitions, useSyncCatalog } from '@/api/catalog'
+import { useCompetitions, useSyncCatalog, useSyncCrests } from '@/api/catalog'
 import { usePageAccess } from '@/lib/pages'
 import type { KnockoutTieRule, RedCardRule, Settings, Tiebreaker, TopScorerTiebreak } from '@/api/types'
 import { Alert, Button, Card, Field, PageHeader, Spinner } from '@/components/ui'
@@ -26,6 +26,7 @@ function NumberInput({ value, onChange, min, max, step }: { value: number | stri
 function CatalogSection() {
   const list = useCompetitions()
   const sync = useSyncCatalog()
+  const crests = useSyncCrests()
   const [started, setStarted] = useState(false)
   // durante a atualização em segundo plano, recarrega a lista a cada 10 s
   useEffect(() => {
@@ -71,6 +72,16 @@ function CatalogSection() {
       <Button type="button" loading={sync.isPending} disabled={started} onClick={() => sync.mutate(undefined, { onSuccess: () => setStarted(true) })}>
         Atualizar do football-data.org
       </Button>
+      <div className="mt-4 border-t border-line pt-3">
+        <p className="mb-2 text-sm text-muted">
+          Escudos de Série B, Série C e estaduais: baixados do Wikimedia Commons (só arquivos de domínio público). Clubes da Série A usam o escudo do football-data.org. Quem não tem escudo continua com o escudo gerado pelo app.
+        </p>
+        {crests.error && <div className="mb-2"><Alert>{crests.error instanceof ApiError ? crests.error.message : 'Erro ao baixar escudos'}</Alert></div>}
+        {crests.isSuccess && <div className="mb-2"><Alert kind="info">{crests.data.message}</Alert></div>}
+        <Button type="button" variant="secondary" loading={crests.isPending} disabled={crests.isSuccess} onClick={() => crests.mutate()}>
+          Baixar escudos dos clubes brasileiros
+        </Button>
+      </div>
     </Card>
   )
 }

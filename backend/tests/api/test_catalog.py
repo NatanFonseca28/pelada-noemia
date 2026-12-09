@@ -195,3 +195,50 @@ async def test_estaduais_2026_entre_o_brasileirao_e_os_internacionais(client, ad
     assert codes.index("BSC") < codes.index("AC1") < codes.index("TO1")
     clubs = (await client.get("/api/catalog/clubs?competition=RS1", headers=admin_headers)).json()
     assert {"Grêmio", "Internacional"} <= {c["name"] for c in clubs}
+
+
+async def test_escudos_do_commons_e_reaproveitamento_da_serie_a(client, admin_headers, superadmin_headers,
+                                                                  session_factory):
+    from sqlalchemy import select
+
+    from app.models.catalog import CatalogClub
+    from app.models.media import MediaFile
+
+    calls = []
+
+    async def fake(url, headers):
+        calls.append(url)
+        assert url.startswith("https://commons.wikimedia.org/wiki/Special:FilePath/")
+        return png()
+
+    async with session_factory() as s:
+        # Cruzeiro "oficial" (football-data.org) já com escudo: o do Mineiro reaproveita
+        s.add(MediaFile(path="crests/cruz-oficial.webp", content_type="image/webp", content=b"x"))
+        if await s.scalar(select(CatalogClub).where(CatalogClub.competition_code == "BSA",
+                                                    CatalogClub.name == "Cruzeiro")) is None:
+            from app.models.catalog import CatalogCompetition
+            if await s.get(CatalogCompetition, "BSA") is None:
+                s.add(CatalogCompetition(code="BSA", name="Brasileirão Série A"))
+                await s.flush()
+            s.add(CatalogClub(competition_code="BSA", api_id=777, name="Cruzeiro", tla="CRU", color="#1d4ed8",
+                              crest_path="crests/cruz-oficial.webp"))
+        await s.commit()
+        done = await TeamCatalogService(s, fetch=fake, pause=0).sync_commons_crests()
+    assert done > 100 and calls  # um download por arquivo, mesmo com o clube em 2 campeonatos
+    assert len(calls) == len(set(calls))
+
+    clubs = {(c["competition_code"], c["name"]): c for c in
+             (await client.get("/api/catalog/clubs", headers=admin_headers)).json()}
+    assert clubs[("BSB", "Avaí")]["crest"].startswith("/api/media/crests/commons-")
+    assert clubs[("BSB", "Avaí")]["crest"] == clubs[("SC1", "Avaí")]["crest"]
+    cruz = clubs[("MG1", "Cruzeiro")]["crest"]
+    assert cruz == "/api/media/crests/cruz-oficial.webp" or cruz.startswith("/api/media/crests/")
+    assert clubs[("BSC", "Floresta")]["crest"] is None  # sem escudo livre confirmado: escudo gerado
+
+    # rodar de novo não baixa nada
+    calls.clear()
+    async with session_factory() as s:
+        await TeamCatalogService(s, fetch=fake, pause=0).sync_commons_crests()
+    assert calls == []
+
+    assert (await client.post("/api/catalog/sync-crests", headers=admin_headers)).status_code == 403

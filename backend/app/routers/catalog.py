@@ -53,6 +53,20 @@ async def _sync() -> None:
         await TeamCatalogService(session).sync()
 
 
+async def _sync_commons() -> None:
+    async with SessionLocal() as session:
+        await TeamCatalogService(session).sync_commons_crests()
+
+
+@router.post("/sync-crests", response_model=SyncStarted, status_code=status.HTTP_202_ACCEPTED)
+async def sync_crests(admin: SuperAdminUser, session: SessionDep, background: BackgroundTasks):
+    """Baixa do Wikimedia Commons os escudos de Série B, Série C e estaduais (alguns minutos, em segundo plano)."""
+    await audit_service.record(session, user_id=admin.id, action="SYNC_CRESTS", entity="catalog", entity_id=0)
+    await session.commit()
+    background.add_task(_sync_commons)
+    return SyncStarted(message="Baixando escudos em segundo plano. Leva alguns minutos.")
+
+
 @router.post("/sync", response_model=SyncStarted, status_code=status.HTTP_202_ACCEPTED)
 async def sync(admin: SuperAdminUser, session: SessionDep, background: BackgroundTasks):
     """Atualiza clubes e escudos do football-data.org (cerca de 1,5 min, em segundo plano)."""

@@ -25,3 +25,12 @@ export function useCatalogClubs(enabled = true) {
 export function useDrawScenarios(goalkeepers: number) {
   return useQuery({ queryKey: ['draw', 'scenarios', goalkeepers], queryFn: () => api<DrawScenarios>(`/draw/scenarios?goalkeepers=${goalkeepers}`) })
 }
+
+/** Só o superadmin: baixa do Wikimedia Commons os escudos de Série B, Série C e estaduais (segundo plano). */
+export function useSyncCrests() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: () => api<{ message: string }>('/catalog/sync-crests', { method: 'POST' }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['catalog'] }),
+  })
+}
