@@ -12,6 +12,7 @@ from app.schemas.round import (
     RoundCreate,
     RoundDetail,
     RoundSummary,
+    TeamClubRequest,
 )
 from app.services.callroll_service import CallRollService
 from app.services.round_service import RoundService
@@ -104,6 +105,14 @@ async def move_player(round_id: int, data: MoveRequest, admin: AdminUser, sessio
     """Ajuste manual: mover jogador de time, trocar papel (revezamento/goleiro) ou tirar do time."""
     service = RoundService(session)
     await service.move(round_id, data.player_id, data.team_id, data.role, admin)
+    return await service.detail(round_id, admin)
+
+
+@router.put("/{round_id}/teams/{team_id}/club", response_model=RoundDetail)
+async def set_team_club(round_id: int, team_id: int, data: TeamClubRequest, admin: AdminUser, session: SessionDep):
+    """Escolhe na mão o clube de um time sorteado. Clube já usado por outro time: os dois trocam."""
+    service = RoundService(session)
+    await service.set_team_club(round_id, team_id, data.club_id, admin)
     return await service.detail(round_id, admin)
 
 

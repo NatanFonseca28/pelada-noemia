@@ -104,3 +104,64 @@ async def test_sincronizar_so_superadmin_e_exige_token(client, admin_headers, su
     monkeypatch.setattr(get_settings(), "football_data_token", None)
     r = await client.post("/api/catalog/sync", headers=superadmin_headers)
     assert r.status_code == 422 and "FOOTBALL_DATA_TOKEN" in r.json()["detail"]
+
+
+async def test_escolher_clube_de_cada_time_na_mao(client, admin_headers, session_factory, monkeypatch):
+    from app.models.catalog import CatalogClub, CatalogCompetition
+    async with session_factory() as s:
+        for code, name in (("TST", "Teste"), ("TS2", "Teste 2")):
+            if await s.get(CatalogCompetition, code) is None:
+                s.add(CatalogCompetition(code=code, name=name, sort_order=99))
+        await s.flush()
+        for code, api_id, club, tla in (("TST", 901, "Fluminense", "FLU"), ("TST", 902, "Vasco", "VAS"),
+                                        ("TST", 903, "Botafogo", "BOT"), ("TS2", 904, "Bahia", "BAH")):
+            s.add(CatalogClub(competition_code=code, api_id=api_id, name=club, tla=tla, color="#7a0026"))
+        await s.commit()
+
+    clubs = (await client.get("/api/catalog/clubs?competition=TST", headers=admin_headers)).json()
+    assert [c["name"] for c in clubs] == ["Botafogo", "Fluminense", "Vasco"]
+    by_name = {c["name"]: c["id"] for c in (await client.get("/api/catalog/clubs", headers=admin_headers)).json()}
+
+    ids = await make_players(client, admin_headers, 15)
+    rid = await new_round(client, admin_headers, "2026-12-02")
+    await confirm_all(client, admin_headers, rid, ids)
+    d = (await client.post(f"/api/rounds/{rid}/draw", json={"competition": "TST"}, headers=admin_headers)).json()
+    first, second = d["teams"][0], d["teams"][1]
+    players_before = [[p["player_id"] for p in t["players"]] for t in d["teams"]]
+
+    # clube de outro campeonato
+    r = await client.put(f"/api/rounds/{rid}/teams/{first['id']}/club", json={"club_id": by_name["Bahia"]},
+                         headers=admin_headers)
+    assert r.status_code == 200, r.text
+    teams = {t["id"]: t for t in r.json()["teams"]}
+    assert teams[first["id"]]["name"] == "Bahia" and teams[first["id"]]["abbr"] == "BAH"
+
+    # clube que já é de outro time: os dois trocam
+    r = await client.put(f"/api/rounds/{rid}/teams/{first['id']}/club", json={"club_id": by_name[second["name"]]},
+                         headers=admin_headers)
+    teams = {t["id"]: t for t in r.json()["teams"]}
+    assert teams[first["id"]]["name"] == second["name"] and teams[second["id"]]["name"] == "Bahia"
+    # os jogadores não mudam
+    assert [[p["player_id"] for p in t["players"]] for t in r.json()["teams"]] == players_before
+
+    # time de outra rodada / clube inexistente
+    assert (await client.put(f"/api/rounds/{rid}/teams/999999/club", json={"club_id": by_name["Bahia"]},
+                             headers=admin_headers)).status_code == 404
+    assert (await client.put(f"/api/rounds/{rid}/teams/{first['id']}/club", json={"club_id": 999999},
+                             headers=admin_headers)).status_code == 404
+
+    # times travados: não troca
+    await client.post(f"/api/rounds/{rid}/lock", headers=admin_headers)
+    r = await client.put(f"/api/rounds/{rid}/teams/{first['id']}/club", json={"club_id": by_name["Vasco"]},
+                         headers=admin_headers)
+    assert r.status_code == 422 and "travados" in r.json()["detail"]
+
+
+async def test_cenarios_do_sorteio_so_superadmin(client, admin_headers, superadmin_headers):
+    assert (await client.get("/api/draw/scenarios", headers=admin_headers)).status_code == 403
+    r = await client.get("/api/draw/scenarios?goalkeepers=2", headers=superadmin_headers)
+    assert r.status_code == 200, r.text
+    data = r.json()
+    assert data["per_team"] == 5 and data["goalkeepers"] == 2
+    two = next(s for s in data["scenarios"] if s["teams"] == 2 and not s["short"])
+    assert two["line_min"] == 10 and two["line_max"] == 10

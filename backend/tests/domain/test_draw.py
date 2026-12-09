@@ -12,6 +12,7 @@ from app.domain.draw import (
     Role,
     preview,
     run_draw,
+    scenarios,
     suggest_alternatives,
 )
 
@@ -439,3 +440,33 @@ def test_preview_concorda_com_o_sorteio(line, gks, short):
         return
     assert pv.status == "OK" and pv.teams == r.num_teams
     assert all(t <= 6 for t in pv.team_sizes)
+
+
+# ---------- tabela de cenários (página do superadmin) ----------
+
+def _table(gks):
+    return {(s.teams, s.short): s.lines for s in scenarios(gks, CFG)}
+
+
+def test_cenarios_com_2_goleiros():
+    t = _table(2)
+    assert t[(2, False)] == [10]  # 10 de linha + 2 goleiros = 12
+    assert t[(3, False)] == [15, 16, 17, 18]
+    assert t[(3, True)] == [14]  # 3 times com menos 1
+    assert t[(4, True)] == [19]
+
+
+def test_cenarios_sem_goleiro_2_times_exigem_revezamento():
+    assert _table(0)[(2, False)] == [12]
+
+
+@pytest.mark.parametrize("gks", range(0, 5))
+def test_cenarios_concordam_com_a_previa(gks):
+    table = _table(gks)
+    covered = {line: key for key, lines in table.items() for line in lines}
+    for line in range(0, 31):
+        ok = preview(line, gks, CFG).status == "OK"
+        ok_short = preview(line, gks, DrawConfig(allow_short_team=True)).status == "OK"
+        assert (line in covered) == (ok or ok_short), line
+        if line in covered:
+            assert covered[line][1] == (not ok)  # "com menos 1" só quando não fecha sem a opção

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type CSSProperties, type DragEvent, type ReactNode } from 'react'
-import { Hand, Shield } from 'lucide-react'
+import { Hand, Repeat, Shield } from 'lucide-react'
 import type { TeamItem, TeamPlayerItem } from '@/api/types'
 import { slotPositionShort } from '@/lib/labels'
 import { teamColor, teamInk } from '@/lib/teamColors'
@@ -63,12 +63,15 @@ export function TeamCard({
   editable,
   onDropPlayer,
   onPlayerClick,
+  onChangeClub,
   footer,
 }: {
   team: TeamItem
   editable?: boolean
   onDropPlayer?: (playerId: number) => void
   onPlayerClick?: (p: TeamPlayerItem) => void
+  /** Abre a escolha manual do clube deste time */
+  onChangeClub?: () => void
   footer?: ReactNode
 }) {
   const color = teamColor(team.name, team.color)
@@ -103,6 +106,16 @@ export function TeamCard({
             </span>
           )}
           <span className="min-w-0 font-display text-[19px] font-bold leading-tight">Time {team.name}</span>
+          {onChangeClub && (
+            <button
+              type="button"
+              onClick={onChangeClub}
+              className="press ml-auto inline-flex shrink-0 items-center gap-1 rounded-full bg-surface/90 px-2 py-1 text-xs font-semibold text-ink hover:bg-surface"
+              title="Escolher o clube deste time"
+            >
+              <Repeat size={13} strokeWidth={ICON_STROKE} aria-hidden /> Clube
+            </button>
+          )}
         </span>
         {/* texto pequeno vai num chip claro para manter AA 4.5:1; em linha própria para o nome não ser cortado */}
         <span className="mt-1 inline-block rounded-full bg-surface/90 px-2 py-0.5 text-xs font-semibold text-ink">{composition(team)}</span>

@@ -71,6 +71,13 @@ class TeamCatalogService:
         return [{"code": c.code, "name": c.name, "season": c.season, "clubs": counts.get(c.code, 0),
                  "updated_at": c.updated_at} for c in rows]
 
+    async def clubs(self, code: str | None = None) -> list[CatalogClub]:
+        """Clubes do catálogo (de um campeonato ou de todos), por nome."""
+        query = select(CatalogClub).order_by(CatalogClub.name, CatalogClub.competition_code)
+        if code:
+            query = query.where(CatalogClub.competition_code == code)
+        return list(await self.session.scalars(query))
+
     async def pool(self, code: str) -> list[TeamIdentity]:
         clubs = list(await self.session.scalars(select(CatalogClub).where(CatalogClub.competition_code == code)))
         if not clubs:

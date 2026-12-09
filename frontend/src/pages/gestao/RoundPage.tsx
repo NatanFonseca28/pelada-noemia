@@ -6,6 +6,7 @@ import { usePlayers } from '@/api/queries'
 import { useDrawPreview, useRound, useRoundActions } from '@/api/rounds'
 import type { Player, RoundDetail, TeamItem, TeamPlayerItem } from '@/api/types'
 import { DeleteRoundDialog } from '@/components/rounds/DeleteRoundDialog'
+import { ClubPickerDialog } from '@/components/rounds/ClubPickerDialog'
 import { DrawHelp, DrawStatus, DrawSteps } from '@/components/rounds/DrawStatus'
 import { ShareButton } from '@/components/ShareButton'
 import { teamsText } from '@/lib/share'
@@ -169,8 +170,9 @@ function MoveDialog({
 }
 
 function DrawPanel({ round }: { round: RoundDetail }) {
-  const { draw, move, status } = useRoundActions(round.id)
+  const { draw, move, status, teamClub } = useRoundActions(round.id)
   const [selected, setSelected] = useState<{ player_id: number; name: string } | null>(null)
+  const [clubTeam, setClubTeam] = useState<TeamItem | null>(null)
   const editable = round.status === 'ABERTA' || round.status === 'FECHADA'
   const locked = round.status === 'TIMES_TRAVADOS'
   const d = round.draw
@@ -202,7 +204,7 @@ function DrawPanel({ round }: { round: RoundDetail }) {
   }
 
   // quando a faixa de situação já explica por que não fecha, o erro 422 do sorteio não precisa repetir
-  const error = (blocked ? null : draw.error) ?? move.error ?? status.error
+  const error = (blocked ? null : draw.error) ?? move.error ?? teamClub.error ?? status.error
   return (
     <Card className="p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -342,7 +344,8 @@ function DrawPanel({ round }: { round: RoundDetail }) {
           <SharedGoalkeepers players={round.shared_goalkeepers} />
           <div className={cx('grid gap-3 sm:grid-cols-2', round.teams.length >= 3 && 'lg:grid-cols-3', round.teams.length >= 4 && 'xl:grid-cols-4')}>
               {round.teams.map((t) => (
-              <TeamCard key={t.id} team={t} editable={editable} onDropPlayer={drop(t)} onPlayerClick={editable ? setSelected : undefined} />
+              <TeamCard key={t.id} team={t} editable={editable} onDropPlayer={drop(t)} onPlayerClick={editable ? setSelected : undefined}
+                onChangeClub={editable ? () => setClubTeam(t) : undefined} />
             ))}
           </div>
           {editable && (
@@ -358,6 +361,14 @@ function DrawPanel({ round }: { round: RoundDetail }) {
         </>
       )}
 
+      <ClubPickerDialog
+        team={clubTeam}
+        teams={round.teams}
+        defaultCompetition={d?.competition}
+        busy={teamClub.isPending}
+        onPick={(clubId) => clubTeam && teamClub.mutate({ teamId: clubTeam.id, clubId }, { onSettled: () => setClubTeam(null) })}
+        onClose={() => setClubTeam(null)}
+      />
       <Modal open={!!selected} onClose={() => setSelected(null)} title="Ajustar jogador">
         {selected && <MoveDialog player={selected} round={round} onClose={() => setSelected(null)} />}
       </Modal>

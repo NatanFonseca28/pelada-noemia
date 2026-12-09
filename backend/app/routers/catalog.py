@@ -21,6 +21,15 @@ class CompetitionOut(BaseModel):
     updated_at: datetime | None
 
 
+class ClubOut(BaseModel):
+    id: int
+    competition_code: str
+    name: str
+    tla: str
+    color: str
+    crest: str | None
+
+
 class SyncStarted(BaseModel):
     message: str
 
@@ -29,6 +38,14 @@ class SyncStarted(BaseModel):
 async def competitions(admin: AdminUser, session: SessionDep):
     """Campeonatos disponíveis para dar nomes de clubes aos times do sorteio."""
     return await TeamCatalogService(session).competitions()
+
+
+@router.get("/clubs", response_model=list[ClubOut])
+async def clubs(admin: AdminUser, session: SessionDep, competition: str | None = None):
+    """Clubes disponíveis para escolher, na mão, o clube de cada time sorteado."""
+    rows = await TeamCatalogService(session).clubs(competition)
+    return [ClubOut(id=c.id, competition_code=c.competition_code, name=c.name, tla=c.tla, color=c.color,
+                    crest=c.crest) for c in rows]
 
 
 async def _sync() -> None:

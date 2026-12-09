@@ -15,6 +15,7 @@ from app.domain.draw import (
     preview,
     run_draw,
 )
+from app.models.catalog import CatalogClub
 from app.models.enums import PlayerType, Position, UserRole
 from app.models.match_event import MatchEvent
 from app.models.player import Player
@@ -462,6 +463,34 @@ class RoundService:
             options=[PreviewOptionOut(kind=o.kind, label=o.label, num_teams=o.num_teams,
                                       allow_short_team=o.allow_short_team) for o in r.options],
         )
+
+    async def set_team_club(self, round_id: int, team_id: int, club_id: int, actor: User) -> None:
+        """Troca o clube (nome, cor, sigla e escudo) de um time. Se outro time já usa o clube, os dois trocam."""
+        rnd = await self._round(round_id)
+        ensure_open(rnd.date, actor)
+        if rnd.status not in EDITABLE:
+            raise ValidationError("Times travados: destrave para trocar o clube")
+        team = await self.session.get(Team, team_id)
+        if team is None or team.round_id != rnd.id:
+            raise NotFoundError("Time não encontrado nesta rodada")
+        club = await self.session.get(CatalogClub, club_id)
+        if club is None:
+            raise NotFoundError("Clube não encontrado no catálogo")
+        before = {"team_id": team.id, "name": team.name}
+        if team.name != club.name:
+            other = await self.session.scalar(
+                select(Team).where(Team.round_id == rnd.id, Team.name == club.name, Team.id != team.id))
+            if other is not None:
+                # o outro time fica com a identidade que este time tinha
+                other.name, other.color, other.abbr, other.crest_path = (
+                    team.name, team.color, team.abbr, team.crest_path)
+            team.name, team.color, team.abbr, team.crest_path = club.name, club.color, club.tla, club.crest_path
+            await self.session.flush()
+            await audit_service.record(self.session, user_id=actor.id, action="TEAM_CLUB", entity="round",
+                                       entity_id=rnd.id, before=before,
+                                       after={"team_id": team.id, "name": club.name,
+                                              "swapped_with": other.id if other else None})
+        await self.session.commit()
 
     async def move(self, round_id: int, player_id: int, team_id: int | None, role: TeamRole | None,
                    actor: User) -> None:

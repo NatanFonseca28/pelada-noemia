@@ -365,6 +365,30 @@ export interface CatalogCompetition {
   updated_at: string | null
 }
 
+export interface CatalogClub {
+  id: number
+  competition_code: string
+  name: string
+  tla: string
+  color: string
+  crest: string | null
+}
+
+export interface DrawScenario {
+  teams: number
+  /** só fecha com "jogar com menos 1" */
+  short: boolean
+  lines: number[]
+  line_min: number
+  line_max: number
+}
+
+export interface DrawScenarios {
+  per_team: number
+  goalkeepers: number
+  scenarios: DrawScenario[]
+}
+
 export interface StandingRow {
   position: number
   team: TeamRef

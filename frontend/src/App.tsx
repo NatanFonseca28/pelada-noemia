@@ -34,6 +34,7 @@ const AuditPage = named(() => import('@/pages/gestao/AuditPage'), 'AuditPage')
 const ChargeMessagePage = named(() => import('@/pages/gestao/ChargeMessagePage'), 'ChargeMessagePage')
 const AccessLogPage = named(() => import('@/pages/gestao/AccessLogPage'), 'AccessLogPage')
 const PageVisibilityPage = named(() => import('@/pages/gestao/PageVisibilityPage'), 'PageVisibilityPage')
+const ScenariosPage = named(() => import('@/pages/gestao/ScenariosPage'), 'ScenariosPage')
 const ExportPage = named(() => import('@/pages/gestao/ExportPage'), 'ExportPage')
 const DesignSystemPage = lazy(() => import('@/pages/DesignSystemPage'))
 const PrivacyPage = named(() => import('@/pages/LegalPages'), 'PrivacyPage')
@@ -81,6 +82,7 @@ export function App() {
               <Route path="acessos" element={<AccessLogPage />} />
               <Route path="visibilidade" element={<PageVisibilityPage />} />
               <Route path="mensagem-cobranca" element={<ChargeMessagePage />} />
+              <Route path="cenarios" element={<ScenariosPage />} />
               <Route path="design" element={<DesignSystemPage />} />
             </Route>
           </Route>

@@ -17,6 +17,7 @@ from app.routers import (
     auth,
     catalog,
     dashboard,
+    draw_scenarios,
     export,
     finance,
     media,
@@ -100,7 +101,7 @@ async def validation_error_handler(_: Request, exc: RequestValidationError) -> J
 
 api = APIRouter(prefix="/api")
 for module in (auth, users, players, rounds, tournaments, stats, settings, finance, dashboard, export, audit, access,
-               media, catalog):
+               media, catalog, draw_scenarios):
     api.include_router(module.router)
 
 

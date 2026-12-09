@@ -3,6 +3,7 @@ import { Suspense, useEffect, useState } from 'react'
 import {
   ArrowDownToLine,
   CalendarRange,
+  Calculator,
   BarChart3,
   CalendarCheck,
   CircleUserRound,
@@ -79,6 +80,7 @@ const SUPER: NavItem[] = [
   { to: '/gestao/visibilidade', label: 'Visibilidade das páginas', icon: EyeOff },
   { to: '/gestao/mensagem-cobranca', label: 'Mensagem de cobrança', icon: MessageSquareText },
   { to: '/gestao/acessos', label: 'Log de acessos', icon: LogIn },
+  { to: '/gestao/cenarios', label: 'Cenários do sorteio', icon: Calculator },
   { to: '/gestao/auditoria', label: 'Auditoria', icon: ShieldCheck },
   { to: '/gestao/design', label: 'Design system', icon: Palette },
 ]

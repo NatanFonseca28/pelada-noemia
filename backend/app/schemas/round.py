@@ -167,6 +167,10 @@ class DrawRequest(BaseModel):
     competition: str | None = Field(default=None, max_length=10)
 
 
+class TeamClubRequest(BaseModel):
+    club_id: int
+
+
 class MoveRequest(BaseModel):
     player_id: int
     team_id: int | None = None  # None = tirar do time

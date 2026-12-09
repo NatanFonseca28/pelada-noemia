@@ -30,7 +30,7 @@ Regras (ver plano, seção 0 e "Regras do sorteio"):
     time que está de fora, em vez de sobrar gente.
 """
 import random
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from enum import StrEnum
 
 ALGORITHM_VERSION = "2.2"
@@ -381,6 +381,35 @@ def preview(line_total: int, goalkeepers: int, config: DrawConfig) -> DrawPrevie
     detail = f"{per} na linha + 1 no gol em cada time." if not shorts else (
         f"{_plural(shorts, 'time joga', 'times jogam')} com {per - 1} na linha; alguém do time de fora completa na hora.")
     return DrawPreview("OK", teams=n, team_sizes=totals, headline=headline, detail=detail, options=[], **base)
+
+
+@dataclass
+class Scenario:
+    """Quantos jogadores de linha fecham `teams` times (`short`: só fecha com "jogar com menos 1")."""
+
+    teams: int
+    short: bool
+    lines: list[int]
+
+
+def scenarios(goalkeepers: int, config: DrawConfig, max_teams_shown: int = 6) -> list[Scenario]:
+    """Tabela de cenários para um nº de goleiros fixos.
+
+    Força bruta sobre o próprio `preview`: a tabela nunca discorda da faixa de situação da rodada.
+    """
+    per = config.line_per_team
+    plain = replace(config, allow_short_team=False)
+    short = replace(config, allow_short_team=True)
+    rows: dict[tuple[int, bool], list[int]] = {}
+    for line in range(max_teams_shown * per + max_teams_shown + 1):
+        p = preview(line, goalkeepers, plain)
+        key: tuple[int, bool] | None = (p.teams, False) if p.status == "OK" else None
+        if key is None:
+            s = preview(line, goalkeepers, short)
+            key = (s.teams, True) if s.status == "OK" else None
+        if key and key[0] <= max_teams_shown:
+            rows.setdefault(key, []).append(line)
+    return [Scenario(t, sh, lines) for (t, sh), lines in sorted(rows.items())]
 
 
 def _describe(num_teams: int, sizes: list[int], per_team: int, reserves: int) -> str:
