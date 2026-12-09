@@ -48,6 +48,7 @@ class EventService:
         loans = await calls.match_loans(m)
         round_id = await self.session.scalar(select(Tournament.round_id).where(Tournament.id == m.tournament_id))
         absent = await calls.absent_ids(round_id)
+        keepers = await self._keepers(m)
         for team_id in filter(None, (m.home_team_id, m.away_team_id)):
             rows = (await self.session.execute(
                 select(TeamPlayer, Player).join(Player, Player.id == TeamPlayer.player_id)
@@ -56,6 +57,10 @@ class EventService:
             # Quem faltou sai da súmula; quem veio emprestado de um time de fora entra
             roster = [RosterPlayer(player_id=p.id, name=p.display_name, role=tp.role.value)
                       for tp, p in rows if p.id not in absent]
+            # Goleiro da pelada (sem time) entra na súmula do lado que ele defende nesta partida: pode fazer gol
+            # e dar assistência como qualquer jogador
+            roster += [RosterPlayer(player_id=g.player_id, name=g.player_name, role="GOLEIRO_PELADA")
+                       for g in keepers if g.team_id == team_id]
             loaned = [x.player_id for x in loans if x.team_id == team_id]
             if loaned:
                 roster += [RosterPlayer(player_id=p.id, name=p.display_name, role="EMPRESTADO")
@@ -67,6 +72,10 @@ class EventService:
             events=[self._out(e, names) for e in events if e.deleted_at is None],
             rosters=rosters,
         )
+
+    async def _keepers(self, m: Match):
+        from app.services.tournament_service import TournamentService  # evita import circular
+        return await TournamentService(self.session).match_goalkeepers(m)
 
     # ---------------------------------------------------------- escrita
     async def add(self, match_id: int, data: EventIn, actor: User) -> MatchSheet:
@@ -82,6 +91,7 @@ class EventService:
         if data.team_id not in (m.home_team_id, m.away_team_id):
             raise ValidationError("Time não participa desta partida")
         loaned = {x.player_id for x in await CallRollService(self.session).match_loans(m) if x.team_id == data.team_id}
+        loaned |= {g.player_id for g in await self._keepers(m) if g.team_id == data.team_id}
         for pid in filter(None, (data.player_id, data.assist_player_id)):
             in_team = pid in loaned or await self.session.scalar(select(TeamPlayer.id).where(
                 TeamPlayer.team_id == data.team_id, TeamPlayer.player_id == pid))

@@ -398,6 +398,12 @@ class TournamentService:
         return {mid: [MatchGkOut(team_id=t, player_id=g, player_name=names[g]) for t, g in sides.items()]
                 for mid, sides in plan.items()}
 
+    async def match_goalkeepers(self, match: Match) -> list[MatchGkOut]:
+        """Goleiros da pelada (sem time) que defendem cada lado desta partida."""
+        t = await self._tournament(match.tournament_id)
+        plan = await self._shared_goalkeepers(t.round_id, await self._matches(t.id))
+        return plan.get(match.id, [])
+
     async def detail(self, tournament_id: int) -> TournamentOut:
         t = await self._tournament(tournament_id)
         rnd = await self._round(t.round_id)

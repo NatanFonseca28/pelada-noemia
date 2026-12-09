@@ -492,6 +492,41 @@ class RoundService:
                                               "swapped_with": other.id if other else None})
         await self.session.commit()
 
+    async def set_team_goalkeeper(self, round_id: int, team_id: int, player_id: int | None, actor: User) -> None:
+        """Escolhe quem do time fica no gol (ou deixa o time sem goleiro próprio, com `player_id=None`).
+
+        Vale também com os times travados e o campeonato em andamento: o goleiro pode mudar depois do sorteio.
+        O goleiro anterior (fixo ou o que revezava) volta para a linha.
+        """
+        rnd = await self._round(round_id)
+        ensure_open(rnd.date, actor)
+        if rnd.status == RoundStatus.ENCERRADA:
+            raise ValidationError("Rodada encerrada: reabra o campeonato para trocar o goleiro")
+        team = await self.session.get(Team, team_id)
+        if team is None or team.round_id != rnd.id:
+            raise NotFoundError("Time não encontrado nesta rodada")
+        members = list(await self.session.scalars(select(TeamPlayer).where(TeamPlayer.team_id == team.id)))
+        chosen = next((tp for tp in members if tp.player_id == player_id), None)
+        if player_id is not None and chosen is None:
+            raise ValidationError(f"Esse jogador não está no {team.name}")
+        before = [tp.player_id for tp in members if tp.role != TeamRole.LINHA]
+        for tp in members:
+            if tp is not chosen and tp.role != TeamRole.LINHA:
+                tp.role = TeamRole.LINHA
+                if tp.assigned_position == "GOLEIRO_FIXO":
+                    player = await self.session.get(Player, tp.player_id)
+                    primary = player.primary_position.value if player and player.primary_position else None
+                    tp.assigned_position = primary if primary and primary != "GOLEIRO_FIXO" else "ALA"
+                tp.moved_manually = True
+        if chosen is not None:
+            chosen.role = TeamRole.GOLEIRO_FIXO
+            chosen.assigned_position = "GOLEIRO_FIXO"
+            chosen.moved_manually = True
+        await audit_service.record(self.session, user_id=actor.id, action="TEAM_GK", entity="round", entity_id=rnd.id,
+                                   before={"team_id": team.id, "goalkeepers": before},
+                                   after={"team_id": team.id, "goalkeeper": player_id})
+        await self.session.commit()
+
     async def move(self, round_id: int, player_id: int, team_id: int | None, role: TeamRole | None,
                    actor: User) -> None:
         rnd = await self._round(round_id)

@@ -13,6 +13,7 @@ from app.schemas.round import (
     RoundDetail,
     RoundSummary,
     TeamClubRequest,
+    TeamGoalkeeperRequest,
 )
 from app.services.callroll_service import CallRollService
 from app.services.round_service import RoundService
@@ -113,6 +114,15 @@ async def set_team_club(round_id: int, team_id: int, data: TeamClubRequest, admi
     """Escolhe na mão o clube de um time sorteado. Clube já usado por outro time: os dois trocam."""
     service = RoundService(session)
     await service.set_team_club(round_id, team_id, data.club_id, admin)
+    return await service.detail(round_id, admin)
+
+
+@router.put("/{round_id}/teams/{team_id}/goalkeeper", response_model=RoundDetail)
+async def set_team_goalkeeper(round_id: int, team_id: int, data: TeamGoalkeeperRequest, admin: AdminUser,
+                              session: SessionDep):
+    """Troca o goleiro de um time (também com os times travados). `player_id` nulo: time sem goleiro próprio."""
+    service = RoundService(session)
+    await service.set_team_goalkeeper(round_id, team_id, data.player_id, admin)
     return await service.detail(round_id, admin)
 
 

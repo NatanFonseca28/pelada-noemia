@@ -100,6 +100,9 @@ export function useRoundActions(roundId: number) {
         return markCheckin(qc, roundId, (a) => (a.checkin ? undefined : 'PRESENTE'))
       }
     }),
+    teamGoalkeeper: useRoundAction(roundId, ({ teamId, playerId }: { teamId: number; playerId: number | null }) =>
+      api<RoundDetail>(`${base}/teams/${teamId}/goalkeeper`, { method: 'PUT', body: json({ player_id: playerId }) }),
+    ),
     teamClub: useRoundAction(roundId, ({ teamId, clubId }: { teamId: number; clubId: number }) =>
       api<RoundDetail>(`${base}/teams/${teamId}/club`, { method: 'PUT', body: json({ club_id: clubId }) }),
     ),

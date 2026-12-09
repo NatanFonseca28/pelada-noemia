@@ -227,7 +227,7 @@ export function MatchSheetPanel({ match, canEdit, tieRule, onFinished }: {
                 key={p.player_id}
                 variant="secondary"
                 className="justify-start"
-                title={p.role === 'EMPRESTADO' ? 'Emprestado de um time de fora' : undefined}
+                title={p.role === 'EMPRESTADO' ? 'Emprestado de um time de fora' : p.role === 'GOLEIRO_PELADA' ? 'Goleiro da pelada: defende este time nesta partida' : undefined}
                 loading={add.isPending}
                 onClick={() =>
                   step.type === 'GOL' ? setStep({ kind: 'assist', teamId: pickTeam, scorerId: p.player_id }) : register(step.type, pickTeam, p.player_id)
@@ -235,6 +235,7 @@ export function MatchSheetPanel({ match, canEdit, tieRule, onFinished }: {
               >
                 <PlayerName id={p.player_id} name={p.name} />
                 {p.role === 'EMPRESTADO' && <span className="ml-1 text-[10px] font-semibold uppercase text-muted">emprest.</span>}
+                {(p.role === 'GOLEIRO_FIXO' || p.role === 'GOLEIRO_PELADA') && <span className="ml-1 text-[10px] font-semibold uppercase text-muted">gol</span>}
               </Button>
             ))}
             {step.type === 'GOL' && (

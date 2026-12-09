@@ -7,6 +7,7 @@ import { useDrawPreview, useRound, useRoundActions } from '@/api/rounds'
 import type { Player, RoundDetail, TeamItem, TeamPlayerItem } from '@/api/types'
 import { DeleteRoundDialog } from '@/components/rounds/DeleteRoundDialog'
 import { ClubPickerDialog } from '@/components/rounds/ClubPickerDialog'
+import { GoalkeeperDialog } from '@/components/rounds/GoalkeeperDialog'
 import { DrawHelp, DrawStatus, DrawSteps } from '@/components/rounds/DrawStatus'
 import { ShareButton } from '@/components/ShareButton'
 import { teamsText } from '@/lib/share'
@@ -171,7 +172,8 @@ function MoveDialog({
 }
 
 function DrawPanel({ round }: { round: RoundDetail }) {
-  const { draw, move, status, teamClub } = useRoundActions(round.id)
+  const { draw, move, status, teamClub, teamGoalkeeper } = useRoundActions(round.id)
+  const [gkTeam, setGkTeam] = useState<TeamItem | null>(null)
   const [selected, setSelected] = useState<{ player_id: number; name: string } | null>(null)
   const [clubTeam, setClubTeam] = useState<TeamItem | null>(null)
   const editable = round.status === 'ABERTA' || round.status === 'FECHADA'
@@ -205,7 +207,7 @@ function DrawPanel({ round }: { round: RoundDetail }) {
   }
 
   // quando a faixa de situação já explica por que não fecha, o erro 422 do sorteio não precisa repetir
-  const error = (blocked ? null : draw.error) ?? move.error ?? teamClub.error ?? status.error
+  const error = (blocked ? null : draw.error) ?? move.error ?? teamClub.error ?? teamGoalkeeper.error ?? status.error
   return (
     <Card className="p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -350,7 +352,12 @@ function DrawPanel({ round }: { round: RoundDetail }) {
           <div className={cx('grid gap-3 sm:grid-cols-2', round.teams.length >= 3 && 'lg:grid-cols-3', round.teams.length >= 4 && 'xl:grid-cols-4')}>
               {round.teams.map((t) => (
               <TeamCard key={t.id} team={t} editable={editable} onDropPlayer={drop(t)} onPlayerClick={editable ? setSelected : undefined}
-                onChangeClub={editable ? () => setClubTeam(t) : undefined} />
+                onChangeClub={editable ? () => setClubTeam(t) : undefined}
+                footer={round.status !== 'ENCERRADA' ? (
+                  <button type="button" className="press ml-auto rounded-btn px-2 py-0.5 font-semibold text-primary-ink hover:bg-soft" onClick={() => setGkTeam(t)}>
+                    Trocar goleiro
+                  </button>
+                ) : undefined} />
             ))}
           </div>
           {editable && (
@@ -366,6 +373,12 @@ function DrawPanel({ round }: { round: RoundDetail }) {
         </>
       )}
 
+      <GoalkeeperDialog
+        team={gkTeam}
+        busy={teamGoalkeeper.isPending}
+        onPick={(playerId) => gkTeam && teamGoalkeeper.mutate({ teamId: gkTeam.id, playerId }, { onSettled: () => setGkTeam(null) })}
+        onClose={() => setGkTeam(null)}
+      />
       <ClubPickerDialog
         team={clubTeam}
         teams={round.teams}
