@@ -58,7 +58,7 @@ function CatalogSection() {
                 <td className="py-1.5">{c.name}</td>
                 <td className="py-1.5 tabular">{c.season ?? '—'}</td>
                 <td className="py-1.5 text-right tabular">{c.clubs}</td>
-                <td className="py-1.5 text-right text-xs text-muted">{c.updated_at ? new Date(c.updated_at).toLocaleString('pt-BR') : '—'}</td>
+                <td className="py-1.5 text-right text-xs text-muted">{c.updated_at ? new Date(c.updated_at).toLocaleString('pt-BR') : c.clubs ? 'cadastro do app' : '—'}</td>
               </tr>
             ))}
             {list.data?.length === 0 && (

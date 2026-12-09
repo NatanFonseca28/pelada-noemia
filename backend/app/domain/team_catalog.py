@@ -7,6 +7,8 @@ seleções para o português e desfazem siglas repetidas no mesmo campeonato (Co
 # (código da API, nome exibido) — a ordem é a do dropdown do sorteio
 COMPETITIONS: list[tuple[str, str]] = [
     ("BSA", "Brasileirão Série A"),
+    ("BSB", "Brasileirão Série B"),
+    ("BSC", "Brasileirão Série C"),
     ("CL", "Champions League"),
     ("WC", "Copa do Mundo"),
     ("EC", "Eurocopa"),
@@ -20,6 +22,9 @@ COMPETITIONS: list[tuple[str, str]] = [
     ("ELC", "Championship (Inglaterra)"),
 ]
 NATIONAL = {"WC", "EC"}
+# Fora do plano grátis do football-data.org: clubes cadastrados pelo próprio app (migration 0026),
+# com escudo gerado. A sincronização não toca nestes campeonatos.
+LOCAL = {"BSB", "BSC"}
 
 # shortName da API → nome exibido
 CLUB_NAMES: dict[str, str] = {

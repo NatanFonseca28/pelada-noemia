@@ -17,7 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import get_settings
 from app.core.errors import ValidationError
 from app.domain.draw import TeamIdentity
-from app.domain.team_catalog import COMPETITIONS, club_color, club_name, club_tla
+from app.domain.team_catalog import COMPETITIONS, LOCAL, club_color, club_name, club_tla
 from app.models.catalog import CatalogClub, CatalogCompetition
 from app.models.media import MediaFile
 from app.services.storage import sanitize_image
@@ -90,7 +90,8 @@ class TeamCatalogService:
         if not token:
             raise ValidationError("Configure FOOTBALL_DATA_TOKEN no servidor para atualizar os campeonatos.")
         done: dict[str, int] = {}
-        for i, (code, name) in enumerate(c for c in COMPETITIONS if not codes or c[0] in codes):
+        for i, (code, name) in enumerate(
+                c for c in COMPETITIONS if c[0] not in LOCAL and (not codes or c[0] in codes)):
             if i:
                 await asyncio.sleep(self.pause)
             data = json.loads(await self.fetch(f"{API}/competitions/{code}/teams", {"X-Auth-Token": token}))

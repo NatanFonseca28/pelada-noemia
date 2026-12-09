@@ -165,3 +165,22 @@ async def test_cenarios_do_sorteio_so_superadmin(client, admin_headers, superadm
     assert data["per_team"] == 5 and data["goalkeepers"] == 2
     two = next(s for s in data["scenarios"] if s["teams"] == 2 and not s["short"])
     assert two["line_min"] == 10 and two["line_max"] == 10
+
+
+async def test_serie_b_e_c_ja_vem_cadastradas_e_sorteiam(client, admin_headers):
+    comps = (await client.get("/api/catalog/competitions", headers=admin_headers)).json()
+    by_code = {c["code"]: c for c in comps}
+    assert by_code["BSB"]["clubs"] == 20 and by_code["BSC"]["clubs"] == 20 and by_code["BSB"]["season"] == 2026
+    codes = [c["code"] for c in comps]
+    assert codes.index("BSB") < codes.index("BSC") < codes.index("CL") if "CL" in codes else True
+
+    for code in ("BSB", "BSC"):
+        clubs = (await client.get(f"/api/catalog/clubs?competition={code}", headers=admin_headers)).json()
+        assert len({c["name"] for c in clubs}) == 20 and len({c["tla"] for c in clubs}) == 20
+        assert all(c["crest"] is None for c in clubs)  # escudo gerado pelo app
+
+    ids = await make_players(client, admin_headers, 15)
+    rid = await new_round(client, admin_headers, "2026-12-16")
+    await confirm_all(client, admin_headers, rid, ids)
+    d = (await client.post(f"/api/rounds/{rid}/draw", json={"competition": "BSC"}, headers=admin_headers)).json()
+    assert len(d["teams"]) == 3 and all(t["abbr"] for t in d["teams"])
