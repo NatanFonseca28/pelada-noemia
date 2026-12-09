@@ -2,7 +2,7 @@ from fastapi import APIRouter, Query
 
 from app.core.year_lock import FIRST_YEAR
 from app.core.deps import CurrentUser, SessionDep, StaffUser
-from app.schemas.event import EventIn, MatchSheet
+from app.schemas.event import EventIn, MatchGoalkeeperIn, MatchLoanIn, MatchSheet
 from app.schemas.stats import PlayerProfile, PlayerStats, TournamentSummary
 from app.services.event_service import EventService
 from app.services.stats_service import StatsService
@@ -20,6 +20,18 @@ async def match_sheet(match_id: int, user: CurrentUser, session: SessionDep):
 async def add_event(match_id: int, data: EventIn, staff: StaffUser, session: SessionDep):
     """Registra gol/gol contra/cartão. Idempotente por `client_event_id` (reenvio não duplica)."""
     return await EventService(session).add(match_id, data, staff)
+
+
+@router.put("/matches/{match_id}/goalkeeper", response_model=MatchSheet)
+async def set_goalkeeper(match_id: int, data: MatchGoalkeeperIn, staff: StaffUser, session: SessionDep):
+    """Troca o goleiro de um time pela súmula (admin ou mesário). Vale para esta e as próximas partidas do time."""
+    return await EventService(session).set_goalkeeper(match_id, data.team_id, data.player_id, staff)
+
+
+@router.put("/matches/{match_id}/loans", response_model=MatchSheet)
+async def set_loan(match_id: int, data: MatchLoanIn, staff: StaffUser, session: SessionDep):
+    """Escolhe quem completa um time desfalcado nesta partida (`player_id` nulo: volta à escolha automática)."""
+    return await EventService(session).set_loan(match_id, data.replaces_id, data.player_id, staff)
 
 
 @router.delete("/events/{event_id}", response_model=MatchSheet)

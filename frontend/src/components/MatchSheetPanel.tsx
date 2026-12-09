@@ -8,7 +8,9 @@ import { useConfirm, useToast } from '@/contexts/feedback'
 import { formatClock, unfinishStopwatch, useStopwatch } from '@/hooks/useStopwatch'
 import { useWakeLock } from '@/hooks/useWakeLock'
 import { useOnline } from '@/hooks/useSheetQueue'
-import { GoalkeeperNote, KickoffNote } from './KickoffNote'
+import { KickoffNote } from './KickoffNote'
+import { SheetGoalkeepers } from './SheetGoalkeepers'
+import { SheetLoans } from './SheetLoans'
 import type { EventType, MatchItem } from '@/api/types'
 import { eventLabel } from '@/lib/labels'
 import { teamColor } from '@/lib/teamColors'
@@ -36,7 +38,7 @@ export function MatchSheetPanel({ match, canEdit, tieRule, onFinished }: {
 }) {
   const { data: sheet, isLoading, pendingCount } = useMatchSheet(match.id)
   const online = useOnline()
-  const { add, remove } = useSheetActions(match.id)
+  const { add, remove, goalkeeper, loan } = useSheetActions(match.id)
   const [step, setStep] = useState<Step>({ kind: 'idle' })
   const toast = useToast()
   const confirm = useConfirm()
@@ -46,7 +48,7 @@ export function MatchSheetPanel({ match, canEdit, tieRule, onFinished }: {
   const submit = useMatchResult()
   const qc = useQueryClient()
   const [pens, setPens] = useState<{ home: string; away: string }>({ home: '', away: '' })
-  const error = add.error ?? remove.error ?? submit.error
+  const error = add.error ?? remove.error ?? goalkeeper.error ?? loan.error ?? submit.error
 
   // Gol: placar faz "pop" e o lado do time pisca na cor dele por 600ms
   const [goalFx, setGoalFx] = useState<{ teamId: number; key: number } | null>(null)
@@ -165,7 +167,22 @@ export function MatchSheetPanel({ match, canEdit, tieRule, onFinished }: {
         </span>
       </div>
       <KickoffNote match={match} className="-mt-1 justify-center text-sm" />
-      <GoalkeeperNote match={match} className="justify-center text-sm" />
+      {teams.length === 2 && (
+        <SheetGoalkeepers
+          teams={teams}
+          sheet={sheet}
+          canEdit={canEdit && match.status !== 'ENCERRADA' && online}
+          busy={goalkeeper.isPending}
+          onChange={(teamId, playerId) => goalkeeper.mutate({ team_id: teamId, player_id: playerId })}
+        />
+      )}
+      <SheetLoans
+        loans={sheet.loans ?? []}
+        teams={teams}
+        canEdit={canEdit && match.status !== 'ENCERRADA' && online}
+        busy={loan.isPending}
+        onChange={(replacesId, playerId) => loan.mutate({ replaces_id: replacesId, player_id: playerId })}
+      />
 
       {canEdit && match.status !== 'ENCERRADA' && (
         <div className="rounded-card border border-line py-4">

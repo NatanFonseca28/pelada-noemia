@@ -486,6 +486,20 @@ export interface MatchSheet {
   away_score: number
   events: MatchEventItem[]
   rosters: Record<string, { player_id: number; name: string; role: string }[]>
+  /** quem completa time desfalcado nesta partida (e quem mais poderia) */
+  loans?: SheetLoan[]
+}
+
+export interface SheetLoan {
+  team_id: number
+  replaces_id: number
+  replaces_name: string
+  player_id: number
+  player_name: string
+  from_team_name: string
+  /** escolhido na súmula */
+  manual: boolean
+  options: { player_id: number; name: string; team_name: string }[]
 }
 
 export interface PlayerStats {

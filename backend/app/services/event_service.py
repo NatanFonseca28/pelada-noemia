@@ -12,10 +12,10 @@ from app.domain.standings import KnockoutResult, TieRuleError, campaign_ranking,
 from app.core.year_lock import ensure_match_open
 from app.models.match_event import EventType, MatchEvent
 from app.models.player import Player
-from app.models.round import TeamPlayer
-from app.models.tournament import Match, MatchStatus, Tournament
+from app.models.round import Team, TeamPlayer
+from app.models.tournament import Match, MatchLoan, MatchStatus, Tournament
 from app.models.user import User
-from app.schemas.event import EventIn, EventOut, MatchSheet, RosterPlayer
+from app.schemas.event import EventIn, EventOut, LoanOption, MatchSheet, RosterPlayer, SheetLoan
 from app.services import audit_service
 from app.services.callroll_service import CallRollService
 
@@ -71,13 +71,47 @@ class EventService:
             home_score=m.home_score, away_score=m.away_score,
             events=[self._out(e, names) for e in events if e.deleted_at is None],
             rosters=rosters,
+            loans=await self._sheet_loans(m, loans, calls),
         )
+
+    async def _sheet_loans(self, m: Match, loans, calls: CallRollService) -> list[SheetLoan]:
+        if not loans:
+            return []
+        manual = {(x.replaces_id, x.player_id) for x in await self.session.scalars(
+            select(MatchLoan).where(MatchLoan.match_id == m.id, MatchLoan.manual))}
+        options = await calls.loan_options(m)
+        names = await self._names({x.player_id for x in loans} | {x.replaces_id for x in loans})
+        team_names = dict((await self.session.execute(
+            select(Team.id, Team.name).where(Team.id.in_({x.from_team_id for x in loans})))).all())
+        return [SheetLoan(team_id=x.team_id, replaces_id=x.replaces_id, replaces_name=names.get(x.replaces_id, "?"),
+                          player_id=x.player_id, player_name=names.get(x.player_id, "?"),
+                          from_team_name=team_names.get(x.from_team_id, "?"),
+                          manual=(x.replaces_id, x.player_id) in manual,
+                          options=[LoanOption(player_id=pid, name=n, team_name=tn)
+                                   for pid, n, tn in options.get(x.replaces_id, [])])
+                for x in loans]
+
+    async def set_loan(self, match_id: int, replaces_id: int, player_id: int | None, actor: User) -> MatchSheet:
+        m = await self._match(match_id)
+        await ensure_match_open(self.session, m.id, actor)
+        await CallRollService(self.session).set_match_loan(m, replaces_id, player_id, actor)
+        return await self.sheet(m.id)
 
     async def _keepers(self, m: Match):
         from app.services.tournament_service import TournamentService  # evita import circular
         return await TournamentService(self.session).match_goalkeepers(m)
 
     # ---------------------------------------------------------- escrita
+    async def set_goalkeeper(self, match_id: int, team_id: int, player_id: int | None, actor: User) -> MatchSheet:
+        """Troca o goleiro de um dos times a partir da súmula. Vale para esta e as próximas partidas do time."""
+        from app.services.round_service import RoundService  # evita import circular
+        m = await self._match(match_id)
+        if team_id not in (m.home_team_id, m.away_team_id):
+            raise ValidationError("Time não participa desta partida")
+        round_id = await self.session.scalar(select(Tournament.round_id).where(Tournament.id == m.tournament_id))
+        await RoundService(self.session).set_team_goalkeeper(round_id, team_id, player_id, actor)
+        return await self.sheet(m.id)
+
     async def add(self, match_id: int, data: EventIn, actor: User) -> MatchSheet:
         m = await self._match(match_id)
         await ensure_match_open(self.session, m.id, actor)

@@ -1,7 +1,19 @@
 from datetime import datetime
 from enum import StrEnum
 
-from sqlalchemy import BigInteger, DateTime, ForeignKey, Integer, Numeric, SmallInteger, String, UniqueConstraint, func
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    DateTime,
+    ForeignKey,
+    Integer,
+    Numeric,
+    SmallInteger,
+    String,
+    UniqueConstraint,
+    false,
+    func,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -89,7 +101,8 @@ class Match(Base):
 
 
 class MatchLoan(Base):
-    """Empréstimo usado numa partida ENCERRADA (as demais são calculadas na hora a partir da chamada)."""
+    """Empréstimo usado numa partida ENCERRADA (as demais são calculadas na hora a partir da chamada),
+    ou escolhido na súmula (`manual`) para uma partida ainda em aberto."""
 
     __tablename__ = "match_loans"
     __table_args__ = (UniqueConstraint("match_id", "player_id", name="uq_match_loans_match_player"),)
@@ -101,3 +114,5 @@ class MatchLoan(Base):
     from_team_id: Mapped[int] = mapped_column(ForeignKey("teams.id", ondelete="CASCADE"))
     replaces_id: Mapped[int] = mapped_column(ForeignKey("players.id", ondelete="RESTRICT"))
     strength_delta: Mapped[float] = mapped_column(Numeric(4, 2), default=0)
+    # escolhido na súmula: vale para a partida mesmo antes de encerrar e o cálculo automático respeita
+    manual: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())

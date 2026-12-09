@@ -77,6 +77,21 @@ export function useSheetActions(matchId: number) {
       },
       onSuccess,
     }),
+    // troca do goleiro do time pela súmula (precisa de internet: muda o time, não só esta partida)
+    goalkeeper: useMutation({
+      mutationFn: (body: { team_id: number; player_id: number | null }) =>
+        api<MatchSheet>(`/matches/${matchId}/goalkeeper`, { method: 'PUT', body: json(body) }),
+      onSuccess: (data: MatchSheet) => {
+        onSuccess(data)
+        qc.invalidateQueries({ queryKey: ['rounds'] })
+      },
+    }),
+    // quem completa o time desfalcado nesta partida (null = volta à escolha automática)
+    loan: useMutation({
+      mutationFn: (body: { replaces_id: number; player_id: number | null }) =>
+        api<MatchSheet>(`/matches/${matchId}/loans`, { method: 'PUT', body: json(body) }),
+      onSuccess: (data: MatchSheet) => onSuccess(data),
+    }),
     remove: useMutation({
       mutationFn: async (eventId: number) => {
         if (eventId < 0) {

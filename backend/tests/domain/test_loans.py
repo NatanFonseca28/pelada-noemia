@@ -83,3 +83,19 @@ def test_goleiro_fixo_nunca_e_emprestado():
     players = team(1, 100) + team(2, 200) + [LoanPlayer(399, "G", 3, "GOLEIRO_FIXO", "GOLEIRO_FIXO")]
     plan = plan_loans(players, {100}, [LoanMatch(10, 1, 1, 2)])
     assert plan.loans == [] and plan.unfilled == {10: [100]}
+
+
+def test_quem_completa_escolhido_na_sumula_passa_por_cima_do_automatico():
+    players = team(1, 100) + team(2, 200) + team(3, 300)
+    auto = {x.match_id: x for x in plan_loans(players, {100}, schedule(3)).loans}
+    # na partida 1×2 o cansado sai: escolhe outro do time 3
+    other = next(p.id for p in team(3, 300) if p.id != auto[10].player_id)
+    pinned = [Loan(10, 1, other, 3, 100, 0)]
+    plan = {x.match_id: x for x in plan_loans(players, {100}, schedule(3), pinned=pinned).loans}
+    assert plan[10].player_id == other and plan[10].from_team_id == 3
+    # escolhido que não pode jogar (faltou) é ignorado: volta ao automático
+    plan = {x.match_id: x for x in plan_loans(players, {100, other}, schedule(3), pinned=pinned).loans}
+    assert plan[10].player_id != other
+    # escolhido de um time que está na partida também é ignorado
+    bad = [Loan(10, 1, 200, 2, 100, 0)]
+    assert {x.match_id: x for x in plan_loans(players, {100}, schedule(3), pinned=bad).loans}[10].player_id != 200

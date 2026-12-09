@@ -46,6 +46,25 @@ class RosterPlayer(BaseModel):
     role: str
 
 
+class LoanOption(BaseModel):
+    player_id: int
+    name: str
+    team_name: str  # time de origem (está fora desta partida)
+
+
+class SheetLoan(BaseModel):
+    """Quem completa um time desfalcado nesta partida (e quem mais poderia completar)."""
+
+    team_id: int
+    replaces_id: int
+    replaces_name: str
+    player_id: int
+    player_name: str
+    from_team_name: str
+    manual: bool  # escolhido na súmula
+    options: list[LoanOption] = []
+
+
 class MatchSheet(BaseModel):
     """Súmula: eventos da partida + elencos dos dois times."""
 
@@ -57,3 +76,14 @@ class MatchSheet(BaseModel):
     away_score: int
     events: list[EventOut]
     rosters: dict[int, list[RosterPlayer]]
+    loans: list[SheetLoan] = []
+
+
+class MatchGoalkeeperIn(BaseModel):
+    team_id: int
+    player_id: int | None  # None = time sem goleiro próprio (o goleiro da pelada cobre)
+
+
+class MatchLoanIn(BaseModel):
+    replaces_id: int
+    player_id: int | None  # None = volta à escolha automática

@@ -6,6 +6,7 @@ por alguém de um time que está FORA daquela partida. Critérios, nesta ordem:
  2. Rodízio: evita repetir quem foi emprestado na partida anterior e prefere quem foi emprestado menos vezes.
  3. Posição: mesma posição de quem faltou; depois quem a tem como secundária; depois qualquer um.
  4. Equilíbrio: força (nível + velocidade) mais parecida com a de quem faltou.
+Quem completa pode ser escolhido na súmula (`pinned`): passa por cima dos critérios acima naquela partida.
 Partidas encerradas mantêm os empréstimos gravados (`fixed`); as demais são recalculadas a cada mudança
 da chamada, então um atrasado que chega cancela os empréstimos das partidas seguintes.
 Com só 2 times não há time de fora: não há empréstimo (o admin ajusta manualmente).
@@ -87,9 +88,14 @@ def plan_loans(
     matches: list[LoanMatch],
     per_team: int = 5,
     fixed: list[Loan] | None = None,
+    pinned: list[Loan] | None = None,
 ) -> LoanPlan:
+    """`fixed`: empréstimos gravados das partidas encerradas. `pinned`: escolhidos na súmula para partidas em
+    aberto (valem enquanto o escolhido puder jogar: presente, de linha e de um time fora da partida)."""
     plan = LoanPlan()
     fixed = fixed or []
+    chosen = {(x.match_id, x.team_id, x.replaces_id): x.player_id for x in pinned or []}
+    by_id = {p.id: p for p in players}
     missing = missing_by_team(players, absent, per_team)
     team_line = {t: [p.strength for p in players if p.team_id == t and _line(p)] for t in {p.team_id for p in players}}
     ordered = sorted(matches, key=lambda m: m.seq)
@@ -116,6 +122,9 @@ def plan_loans(
                 if not pool:
                     plan.unfilled.setdefault(m.id, []).append(gone.id)
                     continue
+                manual = by_id.get(chosen.get((m.id, team_id, gone.id), -1))
+                if manual is not None and manual in pool:
+                    pool = [manual]
 
                 def key(p: LoanPlayer, gone: LoanPlayer = gone) -> tuple:
                     plays_next = nxt is not None and p.team_id in nxt.teams

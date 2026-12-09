@@ -58,3 +58,49 @@ async def test_chamada_falta_emprestimo_e_atrasado(client, admin_headers, mesari
     assert [x["match_id"] for x in d["loans"]] == [first["id"]] and d["loans"][0]["finished"]
     sheet = (await client.get(f"/api/matches/{first["id"]}/events", headers=mesario_headers)).json()
     assert any(p["role"] == "EMPRESTADO" for p in sheet["rosters"][str(loan["team_id"])])
+
+
+async def test_trocar_quem_completa_na_sumula(client, admin_headers, mesario_headers, jogador_headers):
+    rid = await locked_round(client, admin_headers, 15, date="2026-12-23")
+    await client.post(f"/api/rounds/{rid}/tournament", json={"format_code": "GRUPO_REPESCAGEM_FINAL"},
+                      headers=admin_headers)
+    d = (await client.post(f"/api/rounds/{rid}/checkin/all-present", headers=mesario_headers)).json()
+    gone = next(p for p in d["teams"][0]["players"] if p["role"] == "LINHA")
+    await client.put(f"/api/rounds/{rid}/checkin/{gone['player_id']}", json={"status": "FALTOU"},
+                     headers=mesario_headers)
+    t = (await client.get(f"/api/rounds/{rid}/tournament", headers=admin_headers)).json()
+    m = next(x for x in t["matches"] if x["loans"])
+    sheet = (await client.get(f"/api/matches/{m['id']}/events", headers=mesario_headers)).json()
+    loan = sheet["loans"][0]
+    assert loan["replaces_id"] == gone["player_id"] and not loan["manual"]
+    other = next(o for o in loan["options"] if o["player_id"] != loan["player_id"])
+
+    url = f"/api/matches/{m['id']}/loans"
+    body = {"replaces_id": gone["player_id"], "player_id": other["player_id"]}
+    assert (await client.put(url, json=body, headers=jogador_headers)).status_code == 403
+    r = await client.put(url, json=body, headers=mesario_headers)
+    assert r.status_code == 200, r.text
+    sheet = r.json()
+    assert sheet["loans"][0]["player_id"] == other["player_id"] and sheet["loans"][0]["manual"]
+    roster = sheet["rosters"][str(loan["team_id"])]
+    assert any(p["player_id"] == other["player_id"] and p["role"] == "EMPRESTADO" for p in roster)
+    assert all(p["player_id"] != loan["player_id"] for p in roster)
+    # o campeonato mostra o escolhido
+    t = (await client.get(f"/api/rounds/{rid}/tournament", headers=admin_headers)).json()
+    assert next(x for x in t["matches"] if x["id"] == m["id"])["loans"][0]["player_id"] == other["player_id"]
+
+    # jogador de um time que está na partida é recusado
+    playing = next(p["player_id"] for p in sheet["rosters"][str(m["home"]["id"])] if p["role"] == "LINHA")
+    assert (await client.put(url, json={"replaces_id": gone["player_id"], "player_id": playing},
+                             headers=mesario_headers)).status_code == 422
+
+    # encerrar grava o escolhido; voltar ao automático antes disso também funciona
+    r = await client.put(url, json={"replaces_id": gone["player_id"], "player_id": None}, headers=mesario_headers)
+    assert r.json()["loans"][0]["player_id"] == loan["player_id"] and not r.json()["loans"][0]["manual"]
+    await client.put(url, json=body, headers=mesario_headers)
+    home_is_team = m["home"]["id"] == loan["team_id"]
+    assert (await result(client, mesario_headers, m["id"], 1 if home_is_team else 0,
+                         0 if home_is_team else 1)).status_code == 200
+    sheet = (await client.get(f"/api/matches/{m['id']}/events", headers=mesario_headers)).json()
+    assert any(p["player_id"] == other["player_id"] for p in sheet["rosters"][str(loan["team_id"])])
+    assert (await client.put(url, json=body, headers=mesario_headers)).status_code == 422  # encerrada
