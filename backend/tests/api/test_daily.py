@@ -160,3 +160,37 @@ async def test_mudar_a_diaria_atualiza_as_nao_pagas_de_rodada_aberta(client, adm
     cur = {x["player_id"]: x for x in (await client.get(f"/api/rounds/{rid}", headers=admin_headers)).json()["attendances"]}
     assert cur[a]["fee_amount"] == "20.00"  # já paga: mantém
     assert cur[b]["fee_amount"] == "15.00"  # pendente: novo valor
+
+
+async def test_admin_tira_diarista_da_cobranca(client, admin_headers, jogador_headers):
+    await client.put("/api/finance/config", json={"monthly_fee": "50", "daily_fee": "25",
+                                                  "finance_opening_balance": "0", "finance_opening_month": None},
+                     headers=admin_headers)
+    pid = await player(client, admin_headers, "Diarista Perdoado")
+    mens = await player(client, admin_headers, "Mensalista Sem Diaria", "MENSALISTA")
+    rid = await new_round(client, admin_headers, "2026-10-14")
+    await att(client, admin_headers, rid, pid)
+    await att(client, admin_headers, rid, mens)
+    url = f"/api/rounds/{rid}/attendances/{pid}/charge"
+
+    assert (await client.put(url, json={"charged": False}, headers=jogador_headers)).status_code == 403
+    assert (await client.put(url, json={"charged": False}, headers=admin_headers)).status_code == 204
+    d = (await client.get("/api/finance/daily", params={"month": "2026-10-01"}, headers=admin_headers)).json()
+    r = next(x for x in d["rounds"] if x["round_id"] == rid)
+    assert all(i["player_id"] != pid for i in r["items"])
+    assert {"player_id": pid, "name": "Diarista Perdoado"} in r["waived"]
+    # continua confirmado na rodada
+    a = {x["player_id"]: x for x in (await client.get(f"/api/rounds/{rid}", headers=admin_headers)).json()["attendances"]}
+    assert a[pid]["status"] == "CONFIRMADO" and a[pid]["fee_amount"] is None
+
+    # devolve a cobrança
+    assert (await client.put(url, json={"charged": True}, headers=admin_headers)).status_code == 204
+    d = (await client.get("/api/finance/daily", params={"month": "2026-10-01"}, headers=admin_headers)).json()
+    r = next(x for x in d["rounds"] if x["round_id"] == rid)
+    assert any(i["player_id"] == pid and i["amount"] == "25.00" for i in r["items"]) and not r["waived"]
+
+    # já paga: precisa desmarcar antes; mensalista não tem diária para devolver
+    await client.put(f"/api/rounds/{rid}/attendances/{pid}/paid", json={"paid": True}, headers=admin_headers)
+    assert (await client.put(url, json={"charged": False}, headers=admin_headers)).status_code == 422
+    assert (await client.put(f"/api/rounds/{rid}/attendances/{mens}/charge", json={"charged": True},
+                             headers=admin_headers)).status_code == 422

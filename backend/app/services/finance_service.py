@@ -30,6 +30,7 @@ from app.schemas.finance import (
     DailyItem,
     DailyOverview,
     DailyRound,
+    DailyWaived,
     CashEntryIn,
     ChargeMessageIn,
     ChargeMessageOut,
@@ -416,6 +417,8 @@ class FinanceService:
                     dr.received += att.fee_amount
             elif att.role == "GOLEIRO":
                 dr.free_goalkeepers.append(player.display_name)
+            else:
+                dr.waived.append(DailyWaived(player_id=player.id, name=player.display_name))
         expected = sum((r.expected for r in rounds.values()), ZERO)
         received = sum((r.received for r in rounds.values()), ZERO)
         return DailyOverview(month=start, rounds=list(rounds.values()), expected=expected, received=received,

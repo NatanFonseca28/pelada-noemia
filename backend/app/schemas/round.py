@@ -167,6 +167,10 @@ class DrawRequest(BaseModel):
     competition: str | None = Field(default=None, max_length=10)
 
 
+class ChargeSet(BaseModel):
+    charged: bool
+
+
 class TeamGoalkeeperRequest(BaseModel):
     player_id: int | None  # None = time sem goleiro próprio (o goleiro da pelada cobre)
 

@@ -253,6 +253,11 @@ class DailyItem(BaseModel):
     whatsapp_opt_in: bool = False
 
 
+class DailyWaived(BaseModel):
+    player_id: int
+    name: str
+
+
 class DailyRound(BaseModel):
     round_id: int
     date: date
@@ -261,6 +266,7 @@ class DailyRound(BaseModel):
     expected: Decimal
     received: Decimal
     free_goalkeepers: list[str] = []  # diaristas que vão só agarrar (não pagam)
+    waived: list[DailyWaived] = []  # diaristas de linha tirados da cobrança pelo admin
 
 
 class DailyOverview(BaseModel):

@@ -29,6 +29,19 @@ export function usePayDaily() {
   })
 }
 
+/** Tira (charged=false) ou devolve a diária de um diarista numa rodada. */
+export function useChargeDaily() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: ({ roundId, playerId, charged }: { roundId: number; playerId: number; charged: boolean }) =>
+      api(`/rounds/${roundId}/attendances/${playerId}/charge`, { method: 'PUT', body: json({ charged }) }),
+    onSuccess: () => {
+      invalidateFinance(qc)
+      qc.invalidateQueries({ queryKey: ['rounds'] })
+    },
+  })
+}
+
 /** Inadimplentes (mês atual e anterior) com contato — base da futura cobrança por WhatsApp. */
 export function useDelinquents(enabled = true) {
   return useQuery({ queryKey: ['finance', 'delinquents'], queryFn: () => api<Delinquent[]>('/finance/delinquents'), enabled })

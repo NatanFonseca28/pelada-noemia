@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react'
-import { useChargeMessage, useDailyOverview, usePayDaily } from '@/api/finance'
+import { ChevronLeft, ChevronRight, MessageCircle, Trash2 } from 'lucide-react'
+import { useChargeDaily, useChargeMessage, useDailyOverview, usePayDaily } from '@/api/finance'
 import { useAuth } from '@/auth/AuthProvider'
 import { Alert, Badge, Card, EmptyState, ICON_STROKE, IconButton, Spinner, cx } from '@/components/ui'
 import { whatsappChargeLink } from '@/lib/charge'
@@ -18,6 +18,7 @@ export function DailyTab({ dailyFee, onEditFee }: { dailyFee?: string | null; on
   const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7))
   const { data, isLoading, error } = useDailyOverview(month)
   const pay = usePayDaily()
+  const charge = useChargeDaily()
   const pix = useChargeMessage().data?.pix_key
   const { user } = useAuth()
   const gestor = (user?.name ?? '').split(' ')[0]
@@ -54,6 +55,7 @@ export function DailyTab({ dailyFee, onEditFee }: { dailyFee?: string | null; on
         Só diarista que joga na linha paga. Quem avisou que vai só agarrar não paga. As diárias pagas entram no caixa automaticamente.
       </p>
       {pay.error && <div className="mb-3"><Alert>Não foi possível atualizar o pagamento.</Alert></div>}
+      {charge.error && <div className="mb-3"><Alert>{charge.error.message || 'Não foi possível alterar a cobrança.'}</Alert></div>}
       {isLoading ? (
         <Spinner />
       ) : error || !data ? (
@@ -96,9 +98,41 @@ export function DailyTab({ dailyFee, onEditFee }: { dailyFee?: string | null; on
                       >
                         {i.paid ? 'Pago' : 'Pendente'}
                       </button>
+                      {!i.paid && (
+                        <button
+                          type="button"
+                          disabled={charge.isPending}
+                          title={`Tirar ${i.name} da cobrança`}
+                          aria-label={`Tirar ${i.name} da cobrança`}
+                          onClick={() => {
+                            if (window.confirm(`Tirar ${i.name} da cobrança desta rodada? Ele continua confirmado no jogo.`))
+                              charge.mutate({ roundId: r.round_id, playerId: i.player_id, charged: false })
+                          }}
+                          className="press inline-flex min-h-[36px] items-center rounded-btn border border-line px-2 text-muted hover:bg-soft hover:text-danger-ink disabled:opacity-60"
+                        >
+                          <Trash2 size={14} strokeWidth={ICON_STROKE} aria-hidden />
+                        </button>
+                      )}
                     </li>
                   ))}
                 </ul>
+              )}
+              {(r.waived ?? []).length > 0 && (
+                <p className="mt-2 flex flex-wrap items-center gap-1 text-xs text-muted">
+                  Fora da cobrança:
+                  {(r.waived ?? []).map((w) => (
+                    <button
+                      key={w.player_id}
+                      type="button"
+                      disabled={charge.isPending}
+                      title="Voltar a cobrar"
+                      onClick={() => charge.mutate({ roundId: r.round_id, playerId: w.player_id, charged: true })}
+                      className="press rounded-full border border-line px-2 py-0.5 hover:bg-soft"
+                    >
+                      {w.name} · voltar a cobrar
+                    </button>
+                  ))}
+                </p>
               )}
               {r.free_goalkeepers.length > 0 && (
                 <p className="mt-2 text-xs text-muted">Só agarram (não pagam): {r.free_goalkeepers.join(', ')}</p>

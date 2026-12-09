@@ -343,6 +343,37 @@ class RoundService:
                                    after={"player_id": player_id, "paid": paid, "amount": str(att.fee_amount)})
         await self.session.commit()
 
+    async def set_charged(self, round_id: int, player_id: int, charged: bool, actor: User) -> None:
+        """ADMIN tira (ou devolve) a diária de um diarista nesta rodada, sem mexer na presença."""
+        rnd = await self.session.get(Round, round_id)
+        if rnd is None:
+            raise NotFoundError("Rodada não encontrada")
+        ensure_open(rnd.date, actor)
+        row = (await self.session.execute(
+            select(Attendance, Player).join(Player, Player.id == Attendance.player_id)
+            .where(Attendance.round_id == rnd.id, Attendance.player_id == player_id,
+                   Attendance.status == AttendanceStatus.CONFIRMADO)
+        )).first()
+        if row is None:
+            raise ValidationError("Este jogador não está confirmado nesta rodada")
+        att, player = row
+        before = str(att.fee_amount) if att.fee_amount is not None else None
+        if charged:
+            settings = await SettingsRepository(self.session).get_current()
+            fee = self.fee_for(player, att.role, settings.daily_fee)
+            if fee is None:
+                raise ValidationError("Este jogador não paga diária (mensalista ou só agarra)")
+            att.fee_amount = att.fee_amount or fee
+        else:
+            if att.paid_at is not None:
+                raise ValidationError("A diária já foi paga: desmarque o pagamento antes de tirar a cobrança")
+            att.fee_amount = None
+        await audit_service.record(self.session, user_id=actor.id, action="DAILY_FEE", entity="round",
+                                   entity_id=rnd.id, before={"player_id": player_id, "fee": before},
+                                   after={"player_id": player_id,
+                                          "fee": str(att.fee_amount) if att.fee_amount is not None else None})
+        await self.session.commit()
+
     async def clear_attendance(self, round_id: int, player_id: int, actor: User) -> None:
         """ADMIN volta o jogador para "sem resposta" (apaga o registro de presença)."""
         rnd = await self._round(round_id)

@@ -4,6 +4,7 @@ from app.core.deps import AdminUser, CurrentUser, SessionDep, StaffUser
 from app.core.errors import NotFoundError
 from app.schemas.round import (
     AttendanceSet,
+    ChargeSet,
     CheckinSet,
     DrawPreviewOut,
     DrawRequest,
@@ -75,6 +76,12 @@ async def set_attendance(round_id: int, player_id: int, data: AttendanceSet, adm
     service = RoundService(session)
     await service.set_attendance(round_id, player_id, data.confirmed, admin, as_admin=True, role=data.role)
     return await service.detail(round_id, admin)
+
+
+@router.put("/{round_id}/attendances/{player_id}/charge", status_code=status.HTTP_204_NO_CONTENT)
+async def set_attendance_charge(round_id: int, player_id: int, data: ChargeSet, admin: AdminUser, session: SessionDep):
+    """Tira (`charged=false`) ou devolve a diária de um diarista nesta rodada (vale também para rodada já jogada)."""
+    await RoundService(session).set_charged(round_id, player_id, data.charged, admin)
 
 
 @router.put("/{round_id}/attendances/{player_id}/paid", response_model=RoundDetail)

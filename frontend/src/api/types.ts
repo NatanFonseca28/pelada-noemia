@@ -698,6 +698,8 @@ export interface DailyRound {
   received: string
   /** diaristas que vão só agarrar (não pagam) */
   free_goalkeepers: string[]
+  /** diaristas de linha tirados da cobrança pelo admin */
+  waived?: { player_id: number; name: string }[]
 }
 
 export interface DailyOverview {
