@@ -156,3 +156,7 @@ class MatchResultIn(BaseModel):
         if self.started_at and self.ended_at and self.ended_at < self.started_at:
             raise ValueError("O fim da partida não pode ser antes do início")
         return self
+
+
+class FirstMatchIn(BaseModel):
+    match_id: int

@@ -1,3 +1,5 @@
+from itertools import pairwise
+
 import pytest
 
 from tests.api.test_rounds import confirm_all, make_players, new_round
@@ -245,3 +247,32 @@ async def test_resultado_com_times_divergentes_e_recusado(client, admin_headers)
     bad = {**ok, "expected_home_team_id": m["away"]["id"]}
     r = await client.post(f"/api/matches/{m['id']}/result", json=bad, headers=admin_headers)
     assert r.status_code == 409
+
+
+async def test_mesario_troca_o_primeiro_jogo_e_a_ordem_e_reorganizada(client, admin_headers, mesario_headers,
+                                                                       jogador_headers):
+    rid = await locked_round(client, admin_headers, 20, date="2026-10-21")  # 4 times
+    t = (await client.post(f"/api/rounds/{rid}/tournament", json={"format_code": "GRUPO_SEMI_FINAL"},
+                           headers=admin_headers)).json()
+    group = [m for m in t["matches"] if m["stage"] == "GRUPO"]
+    knockout = [(m["id"], m["seq"]) for m in t["matches"] if m["stage"] != "GRUPO"]
+    pick = group[-1]
+    url = f"/api/tournaments/{t['id']}/first-match"
+
+    assert (await client.post(url, json={"match_id": pick["id"]}, headers=jogador_headers)).status_code == 403
+    r = await client.post(url, json={"match_id": pick["id"]}, headers=mesario_headers)
+    assert r.status_code == 200, r.text
+    new = r.json()["matches"]
+    ng = [m for m in new if m["stage"] == "GRUPO"]
+    assert ng[0]["id"] == pick["id"] and sorted(m["id"] for m in ng) == sorted(m["id"] for m in group)
+    assert [m["seq"] for m in ng] == list(range(1, len(ng) + 1))
+    assert [(m["id"], m["seq"]) for m in new if m["stage"] != "GRUPO"] == knockout
+    # 4 times: o mínimo possível são 2 jogos com alguém repetindo (A×B, C×D, A×C…)
+    back = sum(bool({a["home"]["id"], a["away"]["id"]} & {b["home"]["id"], b["away"]["id"]})
+               for a, b in pairwise(ng))
+    assert back == 2
+
+    # mata-mata não abre; depois do 1º resultado, a ordem trava
+    assert (await client.post(url, json={"match_id": knockout[0][0]}, headers=mesario_headers)).status_code == 422
+    assert (await result(client, mesario_headers, pick["id"], 1, 0)).status_code == 200
+    assert (await client.post(url, json={"match_id": ng[1]["id"]}, headers=mesario_headers)).status_code == 422

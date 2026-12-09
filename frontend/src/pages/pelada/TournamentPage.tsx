@@ -8,6 +8,7 @@ import { useTournament, useTournamentActions } from '@/api/tournaments'
 import type { MatchItem, Tournament } from '@/api/types'
 import { useAuth } from '@/auth/AuthProvider'
 import { Confetti } from '@/components/Confetti'
+import { FirstMatchButton } from '@/components/FirstMatchDialog'
 import { GoalkeeperNote, KickoffNote } from '@/components/KickoffNote'
 import { MatchSheetPanel } from '@/components/MatchSheetPanel'
 import { ShareButton } from '@/components/ShareButton'
@@ -318,6 +319,7 @@ function TournamentView({ t }: { t: Tournament }) {
         <section aria-labelledby="jogos">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 id="jogos" className="font-display text-2xl font-bold">Jogos</h2>
+            {!casual && canEdit && t.status === 'EM_ANDAMENTO' && <FirstMatchButton t={t} />}
             {casual && canEdit && t.status === 'EM_ANDAMENTO' && (
               <div className="flex gap-2">
                 <Button size="sm" variant="primary" onClick={() => actions.addMatch.mutate(undefined)} loading={actions.addMatch.isPending}>

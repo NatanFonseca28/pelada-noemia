@@ -4,7 +4,7 @@ from fastapi import APIRouter, Query, status
 
 from app.core.deps import AdminUser, CurrentUser, SessionDep, StaffUser
 from app.core.errors import NotFoundError
-from app.schemas.tournament import AddMatchIn, FormatsOut, MatchResultIn, TournamentCreate, TournamentOut
+from app.schemas.tournament import AddMatchIn, FirstMatchIn, FormatsOut, MatchResultIn, TournamentCreate, TournamentOut
 from app.services.tournament_service import TournamentService
 
 router = APIRouter(tags=["Campeonato"])
@@ -48,6 +48,14 @@ async def add_casual_match(tournament_id: int, staff: StaffUser, session: Sessio
     """Pelada normal: cria a próxima partida (com `expected_seq`, reenviar não cria outra)."""
     service = TournamentService(session)
     await service.add_casual_match(tournament_id, staff, data.expected_seq if data else None)
+    return await service.detail(tournament_id)
+
+
+@router.post("/tournaments/{tournament_id}/first-match", response_model=TournamentOut)
+async def set_first_match(tournament_id: int, data: FirstMatchIn, staff: StaffUser, session: SessionDep):
+    """Admin ou mesário troca o primeiro jogo; o resto da fase de grupos é reorganizado para cansar menos."""
+    service = TournamentService(session)
+    await service.set_first_match(tournament_id, data.match_id, staff)
     return await service.detail(tournament_id)
 
 

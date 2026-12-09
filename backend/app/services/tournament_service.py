@@ -9,6 +9,7 @@ from app.core.errors import ConflictError, NotFoundError, ValidationError
 from app.domain.formats import FORMAT_INFO, FormatCode, Stage, TimeConfig, build_matches, suggest_formats
 from app.domain.goalkeeper_assign import GkMatch, assign_match_goalkeepers
 from app.domain.kickoff import KickoffMatch, assign_kickoffs
+from app.domain.schedule import Game, reorder
 from app.domain.standings import (
     KnockoutResult,
     PointsConfig,
@@ -22,6 +23,7 @@ from app.domain.standings import (
 )
 from app.core.year_lock import ensure_open, ensure_round_open
 from app.models.enums import Position
+from app.models.match_event import MatchEvent
 from app.models.player import Player
 from app.models.round import Attendance, AttendanceStatus, Round, RoundStatus, Team, TeamPlayer, TeamRole
 from app.models.tournament import Match, MatchStatus, Tournament, TournamentGroup, TournamentGroupTeam, TournamentStatus
@@ -227,6 +229,41 @@ class TournamentService:
                                    entity_id=t.id, before={"format": t.format_code, "round_id": t.round_id})
         await self.session.delete(t)
         rnd.status = RoundStatus.TIMES_TRAVADOS
+        await self.session.commit()
+
+    # ---------------------------------------------------------- ordem dos jogos
+    async def set_first_match(self, tournament_id: int, match_id: int, actor: User) -> None:
+        """Troca o primeiro jogo e reorganiza o resto da fase de grupos para cansar menos.
+
+        Só antes de a bola rolar: nenhum jogo de grupo com placar, cronômetro ou lance na súmula.
+        """
+        t = await self._tournament(tournament_id)
+        await ensure_round_open(self.session, t.round_id, actor)
+        if t.format_code == FormatCode.PELADA_NORMAL.value:
+            raise ValidationError("Na pelada normal os jogos são criados um a um")
+        matches = await self._matches(t.id)
+        group = [m for m in matches if m.stage == Stage.GRUPO.value]
+        chosen = next((m for m in group if m.id == match_id), None)
+        if chosen is None:
+            raise ValidationError("Escolha um jogo da fase de grupos")
+        started = any(m.status != MatchStatus.AGENDADA or m.started_at is not None for m in group)
+        has_events = await self.session.scalar(
+            select(MatchEvent.id).where(MatchEvent.match_id.in_([m.id for m in group]),
+                                        MatchEvent.deleted_at.is_(None)).limit(1))
+        if started or has_events:
+            raise ValidationError("A fase de grupos já começou: a ordem dos jogos não pode mais mudar")
+        before = [m.id for m in group]
+        new_ids = reorder([Game(m.id, m.home_team_id, m.away_team_id, m.leg) for m in group], chosen.id)
+        seqs = sorted(m.seq for m in group)
+        by_id = {m.id: m for m in group}
+        for m in group:  # libera os números (seq é único no campeonato)
+            m.seq = m.seq + 1000
+        await self.session.flush()
+        for seq, mid in zip(seqs, new_ids, strict=True):
+            by_id[mid].seq = seq
+            by_id[mid].code = f"G{seq}"
+        await audit_service.record(self.session, user_id=actor.id, action="REORDER", entity="tournament",
+                                   entity_id=t.id, before={"order": before}, after={"order": new_ids})
         await self.session.commit()
 
     # ---------------------------------------------------------- resultados

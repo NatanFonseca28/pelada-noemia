@@ -130,6 +130,10 @@ export function useTournamentActions(tournamentId: number) {
       sendOrQueue(qc, { kind: 'finish_casual', tournamentId, queuedAt: Date.now() },
         () => api<Tournament>(`/tournaments/${tournamentId}/finish`, { method: 'POST' })),
     ),
+    // troca o 1º jogo e reorganiza a fase de grupos (precisa de internet)
+    firstMatch: useTournamentMutation((matchId: number) =>
+      api<Tournament>(`/tournaments/${tournamentId}/first-match`, { method: 'POST', body: json({ match_id: matchId }) }),
+    ),
     remove: useTournamentMutation(() => api(`/tournaments/${tournamentId}`, { method: 'DELETE' }).then(() => undefined)),
   }
 }
