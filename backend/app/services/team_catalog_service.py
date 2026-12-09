@@ -35,7 +35,7 @@ REQUEST_PAUSE = 6.5  # plano gratuito: 10 requisições por minuto
 UNSAFE_SVG = re.compile(rb"<script|<foreignObject|\bon[a-z]+\s*=|javascript:|<iframe|xlink:href\s*=\s*[\"']https?:", re.I)
 
 # Escudos dos clubes cadastrados pelo app (Série B, C e estaduais): arquivos do Wikimedia Commons
-# (só licença livre/domínio público), escolhidos em 2026-12 e listados por campeonato e nome do clube.
+# (só domínio público/CC0), conferidos um a um em 2026-12 e listados pelo nome do clube.
 COMMONS_CRESTS = Path(__file__).resolve().parent.parent / "data" / "club_crests.json"
 COMMONS_FILE = "https://commons.wikimedia.org/wiki/Special:FilePath/"
 COMMONS_PAUSE = 0.5
@@ -147,7 +147,8 @@ class TeamCatalogService:
     # ---------------------------------------------------------- escudos do Commons
     async def sync_commons_crests(self) -> int:
         """Baixa os escudos que faltam nos clubes cadastrados pelo app. Devolve quantos foram gravados."""
-        crests: dict[str, dict[str, str]] = json.loads(COMMONS_CRESTS.read_text(encoding="utf-8"))
+        # nome do clube → arquivo; o nome identifica o clube em qualquer campeonato (homônimos levam "-UF")
+        crests: dict[str, str] = json.loads(COMMONS_CRESTS.read_text(encoding="utf-8"))
         synced = [code for code, _ in COMPETITIONS if code not in LOCAL]  # vêm do football-data.org
         # clube grande que também está num estadual (ex.: Flamengo no Carioca) usa o escudo do football-data.org
         official = {c.name: c.crest_path for c in await self.session.scalars(
@@ -162,7 +163,7 @@ class TeamCatalogService:
                     done += 1
                     await self.session.commit()
                 continue
-            title = crests.get(club.competition_code, {}).get(club.name)
+            title = crests.get(club.name)
             if not title:
                 continue
             url = f"{COMMONS_FILE}{urllib.parse.quote(title.replace(' ', '_'))}?width=256"

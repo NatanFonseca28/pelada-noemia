@@ -1,222 +1,161 @@
 {
- "AC1": {
-  "Adesg": "ADESG logo.svg",
-  "Independência-AC": "Escudoindependenciafc.png"
- },
- "AC2": {
-  "Atlético Acreano": "Atlético Acreano logo.svg",
-  "Náuas": "Náuas.PNG",
-  "Plácido de Castro": "Placidodecastrofc.PNG"
- },
- "AM1": {
-  "Itacoatiara": "Escudo Itacoatiara FC.png",
-  "São Raimundo-AM": "São Raimundo-AM 2017.png"
- },
- "AM2": {
-  "Fast Clube": "Fast Clube.png"
- },
- "AP1": {
-  "Santos-AP": "Santos Futebol Clube (Macapá) logo.png",
-  "Trem": "Trem Desportivo Clube (2022).png"
- },
- "BA1": {
-  "Atlético de Alagoinhas": "AA Alagoinhas - BA.svg",
-  "Bahia": "Esporte Clube Bahia logo.svg",
-  "Bahia de Feira": "AD Bahia de Feira - BA.svg",
-  "Galícia": "Galícia Esporte Clube logo.svg",
-  "Vitória": "Esporte Clube Vitória (2024).svg"
- },
- "BA2": {
-  "Barreiras": "Escudo do Barreiras FC.png",
-  "Feira FC": "Escudo Feira FC.png"
- },
- "BSB": {
-  "Atlético-GO": "Atlético Goianiense logo (sem estrelas).png",
-  "Avaí": "Avaí Futebol Clube logo.svg",
-  "Criciúma": "Criciúma EC 2025 crest.svg",
-  "Cuiabá": "Cuiabá Esporte Clube.svg",
-  "Fortaleza": "Fortaleza Esporte Clube logo.svg",
-  "Ponte Preta": "Logo AA Ponte Preta.svg",
-  "São Bernardo": "São Bernardo FC 2020 crest.png",
-  "Vila Nova": "Vila Nova Logo Oficial.svg"
- },
- "BSC": {
-  "Barra": "Barra FC 2021 crest.png",
-  "Botafogo-PB": "BotafogoPB logo.png",
-  "Brusque": "Brusque Futebol Clube logo.svg",
-  "Confiança": "Associação Desportiva Confiança logo.svg",
-  "Ferroviária": "Associação Ferroviária de Esportes logo.svg",
-  "Figueirense": "Figueirense Futebol Clube.svg",
-  "Guarani": "Guarani Futebol Clube logo.svg",
-  "Itabaiana": "Associação Olímpica de Itabaiana logo.png",
-  "Ituano": "Ituano Futebol Clube logo.svg",
-  "Maringá": "Escudo do Maringá FC 2026.png",
-  "Santa Cruz": "Santa Cruz Futebol Clube logo.svg",
-  "Volta Redonda": "Volta Redonda Futebol Clube.svg",
-  "Ypiranga": "Ypiranga Futebol Clube.png"
- },
- "CE1": {
-  "Ceará": "Ceará Sporting Club logo.svg",
-  "Ferroviário": "Escudo do Ferroviário Atlético Clube.png",
-  "Fortaleza": "Fortaleza Esporte Clube logo.svg"
- },
- "DF1": {
-  "Brasília": "BrasiliaFC (2020 logo).png",
-  "Real Brasília": "RealBrasíliaFC.svg"
- },
- "ES1": {
-  "Serra-ES": "SFC-512p.png"
- },
- "GO1": {
-  "Anapolina": "AA Anapolina-06.svg",
-  "Aparecidense": "Aparecidense2022.png",
-  "Atlético-GO": "Atlético Goianiense logo (sem estrelas).png",
-  "Jataiense": "Associação Esportiva Jataiense 2025(1).png",
-  "Vila Nova": "Vila Nova Logo Oficial.svg"
- },
- "GO2": {
-  "Goianésia": "Escudo Goianésia EC.png",
-  "Goiânia": "Goiania EC.svg"
- },
- "MA1": {
-  "Sampaio Corrêa": "Sampaio Correa Futebol Clube logo.svg"
- },
- "MA2": {
-  "Lago Verde": "LagoVerdeECLogo.png"
- },
- "MG1": {
-  "Cruzeiro": "Cruzeiro Esporte Clube (logo).svg",
-  "Tombense": "Tombense FC.svg"
- },
- "MG2": {
-  "Aymorés": "Sport Club Aymorés logo.png",
-  "Boa Esporte": "Boa EC - MG.svg",
-  "Caldense": "AA Caldense - MG.svg",
-  "Democrata-SL": "Democrata de Sete Lagoas.svg",
-  "Guarani-MG": "Escudoguaranimg.png",
-  "Uberaba": "Uberaba.png",
-  "Villa Nova": "Villa Nova AC (Estr) - MG.svg"
- },
- "MS1": {
-  "Corumbaense": "Escudo do Corumbaense FC.png",
-  "Operário-MS": "Operario Futebol Clube-MS.svg"
- },
- "MT1": {
-  "Cuiabá": "Cuiabá Esporte Clube.svg",
-  "Luverdense": "Luverdense (3 stars).png",
-  "Mixto": "Mixto EC.svg"
- },
- "PA1": {
-  "Castanhal": "Castanhal Esporte Clube.svg",
-  "Remo": "Clube do Remo.svg",
-  "Tuna Luso": "Tuna Luso 1903.svg"
- },
- "PB1": {
-  "Botafogo-PB": "BotafogoPB logo.png",
-  "Campinense": "Campinense Clube logo.svg",
-  "Treze": "Escudo antigo treze.PNG"
- },
- "PB2": {
-  "Auto Esporte-PB": "Auto Esporte Clube (Paraíba) logo.png"
- },
- "PE1": {
-  "Santa Cruz": "Santa Cruz Futebol Clube logo.svg",
-  "Vitória das Tabocas": "Escudo Oficial da Associação Acadêmica e Desportiva Vitória das Tabocas.png"
- },
- "PI1": {
-  "Piauí": "PiauiEsporteClube.jpg"
- },
- "PI2": {
-  "4 de Julho": "4 de Julho Esporte Clube logo (with 4 stars).png",
-  "River-PI": "R PIAUI.png"
- },
- "PR1": {
-  "Maringá": "Escudo do Maringá FC 2026.png",
-  "São Joseense": "São Joseense 2021 logo.png"
- },
- "PR2": {
-  "Patriotas": "PatriotasFC.png",
-  "Toledo": "ToledoEC2026.png"
- },
- "RJ1": {
-  "Bangu": "Bangu Atletico Clube.svg",
-  "Boavista-RJ": "Boavista Sport Club SAF logo.png",
-  "Madureira": "Madureira EC (RJ).svg",
-  "Volta Redonda": "Volta Redonda Futebol Clube.svg"
- },
- "RJ2": {
-  "America-RJ": "America Football Club (Rio de Janeiro, Brazil) logo.svg",
-  "Audax Rio": "AudaxRioDeJaneiroEsporteClube.png",
-  "Cabofriense": "AD Cabofriense - RJ.svg",
-  "Resende": "Resende FC logo.png"
- },
- "RN1": {
-  "ABC": "ABC FC (E) - RN.svg",
-  "América-RN": "América Futebol Clube (Natal, Rio Grande do Norte) logo.svg",
-  "Laguna": "Laguna - Simbolo azul 2024.svg"
- },
- "RR1": {
-  "Atlético Roraima": "ARCRoraima 2018.png",
-  "Baré": "BaréEC logo.png",
-  "Náutico-RR": "NauticoRR.png",
-  "Progresso": "ProgressoRR.png"
- },
- "RS1": {
-  "Caxias": "Escudo Oficial da Sociedade Esportiva e Recreativa Caxias do Sul.svg",
-  "Monsoon": "Monsoon Futebol Clube logo.png",
-  "Novo Hamburgo": "Esporte Clube Novo Hamburgo.svg",
-  "São José-RS": "Esporte Clube São José logo.png",
-  "Ypiranga-RS": "Ypiranga Futebol Clube.png"
- },
- "RS2": {
-  "Bagé": "GE Bage.svg",
-  "Esportivo": "Clube Esportivo Bento Gonçalves logo.svg",
-  "Gaúcho": "Sport Club Gaúcho.png",
-  "Lajeadense": "CE Lejaedense (RS).svg",
-  "Passo Fundo": "Esporte Clube Passo Fundo logo.svg"
- },
- "SC1": {
-  "Avaí": "Avaí Futebol Clube logo.svg",
-  "Barra-SC": "Barra FC 2021 crest.png",
-  "Brusque": "Brusque Futebol Clube logo.svg",
-  "Chapecoense": "Logo Associação Chapecoense de Futebol.svg",
-  "Criciúma": "Criciúma EC 2025 crest.svg",
-  "Figueirense": "Figueirense Futebol Clube.svg",
-  "Marcílio Dias": "ClubeNáuticoMarcílioDias.png"
- },
- "SC2": {
-  "Blumenau": "Blumenau EC.svg"
- },
- "SE1": {
-  "Confiança": "Associação Desportiva Confiança logo.svg"
- },
- "SE2": {
-  "Olímpico-SE": "Olímpico Itabaianinha.svg"
- },
- "SP1": {
-  "Capivariano": "Capivariano FC.png",
-  "Guarani": "Guarani Futebol Clube logo.svg",
-  "Mirassol": "Mirassol FC logo.png",
-  "Noroeste": "Esporte Clube Noroeste.svg",
-  "Ponte Preta": "Logo AA Ponte Preta.svg",
-  "Santos": "Santos Futebol Clube logo (with stars and crown).png",
-  "São Bernardo": "São Bernardo FC 2020 crest.png",
-  "São Paulo": "São Paulo Futebol Clube logo (2022).svg",
-  "Velo Clube": "Escudo Oficial da Associação Esportiva Velo Clube Rioclarense.svg"
- },
- "SP2": {
-  "Ferroviária-SP": "Associação Ferroviária de Esportes logo.svg",
-  "Grêmio Prudente": "Gremio Prudente Emblem.svg",
-  "Ituano": "Ituano Futebol Clube logo.svg",
-  "Juventus-SP": "CA Juventus logo.svg",
-  "Osasco Sporting": "Osasco Sporting.svg",
-  "Sertãozinho": "Sertãozinho Futebol Clube.svg",
-  "São Bento": "Esporte Clube São Bento logo (2014).png",
-  "Taubaté": "Escudo do Esporte Clube Taubaté.svg",
-  "Votuporanguense": "Clube Atlético Votuporanguense.svg",
-  "XV de Piracicaba": "Esporte Clube XV de Novembro de Piracicaba logo.svg"
- },
- "TO1": {
-  "Tocantinópolis": "Tocantinopolis EC.svg"
- }
+ "4 de Julho": "4 de Julho Esporte Clube logo (with 4 stars).png",
+ "ABC": "ABC FC (E) - RN.svg",
+ "Adesg": "ADESG logo.svg",
+ "America-RJ": "America Football Club (Rio de Janeiro, Brazil) logo.svg",
+ "Americano": "Americano Futebol Clube logo.svg",
+ "América-MG": "América Futebol Clube (Belo Horizonte, Minas Gerais) logo.svg",
+ "América-RN": "América Futebol Clube (Natal, Rio Grande do Norte) logo.svg",
+ "Anapolina": "AA Anapolina-06.svg",
+ "Andirá": "Andirá Esporte Clube do Acre.png",
+ "Anápolis": "Anápolis Futebol Clube logo (official).svg",
+ "Aparecidense": "Aparecidense2022.png",
+ "Athletic": "Athletic Club (Minas Gerais).svg",
+ "Athletic-MG": "Athletic Club (Minas Gerais).svg",
+ "Atlético Acreano": "Atlético Acreano logo.svg",
+ "Atlético Roraima": "ARCRoraima 2018.png",
+ "Atlético de Alagoinhas": "AA Alagoinhas - BA.svg",
+ "Atlético-GO": "Atlético Goianiense logo (sem estrelas).png",
+ "Audax Rio": "AudaxRioDeJaneiroEsporteClube.png",
+ "Auto Esporte-PB": "Auto Esporte Clube (Paraíba) logo.png",
+ "Avaí": "Avaí Futebol Clube logo.svg",
+ "Avenida": "Esporte Clube Avenida.svg",
+ "Aymorés": "Sport Club Aymorés logo.png",
+ "Bagé": "GE Bage.svg",
+ "Bahia": "Esporte Clube Bahia logo.svg",
+ "Bahia de Feira": "AD Bahia de Feira - BA.svg",
+ "Bangu": "Bangu Atletico Clube.svg",
+ "Barbalha": "Segundo escudo do Barbalha FC.png",
+ "Barra": "Barra FC 2021 crest.png",
+ "Barra-SC": "Barra FC 2021 crest.png",
+ "Barreiras": "Escudo do Barreiras FC.png",
+ "Baré": "BaréEC logo.png",
+ "Blumenau": "Blumenau EC.svg",
+ "Boa Esporte": "Boa EC - MG.svg",
+ "Boavista-RJ": "Boavista Sport Club SAF logo.png",
+ "Bonsucesso": "Bonsucesso FC.svg",
+ "Botafogo-PB": "BotafogoPB logo.png",
+ "Botafogo-SP": "Botafogo Futebol Clube (Ribeirão Preto) logo (2021).png",
+ "Brasília": "BrasiliaFC (2020 logo).png",
+ "Brusque": "Brusque Futebol Clube logo.svg",
+ "CDC": "CDC Manicoré.png",
+ "CRAC": "CRAC.jpg",
+ "CRB": "Clube de Regatas Brasil logo.svg",
+ "CSA": "Centro Sportivo Alagoano logo.png",
+ "Cabofriense": "AD Cabofriense - RJ.svg",
+ "Caldense": "AA Caldense - MG.svg",
+ "Campinense": "Campinense Clube logo.svg",
+ "Capivariano": "Capivariano FC.png",
+ "Castanhal": "Castanhal Esporte Clube.svg",
+ "Caxias": "Escudo Oficial da Sociedade Esportiva e Recreativa Caxias do Sul.svg",
+ "Ceará": "Ceará Sporting Club logo.svg",
+ "Chapada": "ChapadaFC.png",
+ "Chapecoense": "Logo Associação Chapecoense de Futebol.svg",
+ "Confiança": "Associação Desportiva Confiança logo.svg",
+ "Corumbaense": "Escudo do Corumbaense FC.png",
+ "Criciúma": "Criciúma EC 2025 crest.svg",
+ "Cruzeiro": "Cruzeiro Esporte Clube (logo).svg",
+ "Cuiabá": "Cuiabá Esporte Clube.svg",
+ "Democrata-GV": "Esporte Clube Democrata logo.svg",
+ "Democrata-SL": "Democrata de Sete Lagoas.svg",
+ "Desportiva Ferroviária": "Desportiva Ferroviária.png",
+ "Dorense": "Logo do Dorense (2000).jpg",
+ "Esportivo": "Clube Esportivo Bento Gonçalves logo.svg",
+ "Fast Clube": "Fast Clube.png",
+ "Feira FC": "Escudo Feira FC.png",
+ "Ferroviária": "Associação Ferroviária de Esportes logo.svg",
+ "Ferroviária-SP": "Associação Ferroviária de Esportes logo.svg",
+ "Ferroviário": "Escudo do Ferroviário Atlético Clube.png",
+ "Figueirense": "Figueirense Futebol Clube.svg",
+ "Fluminense de Feira": "Logo Fluminense de Feira.png",
+ "Fortaleza": "Fortaleza Esporte Clube logo.svg",
+ "Galícia": "Galícia Esporte Clube logo.svg",
+ "Gama": "Sociedade Esportiva do Gama logo.svg",
+ "Gaúcho": "Sport Club Gaúcho.png",
+ "Goianésia": "Escudo Goianésia EC.png",
+ "Goiás": "Goiás Esporte Clube logo.svg",
+ "Goiânia": "Goiania EC.svg",
+ "Grêmio Prudente": "Gremio Prudente Emblem.svg",
+ "Guarani": "Guarani Futebol Clube logo.svg",
+ "Guarani-MG": "Escudoguaranimg.png",
+ "Independência-AC": "Escudoindependenciafc.png",
+ "Inter de Limeira": "Inter de Limeira.svg",
+ "Ipatinga": "Ipatinga(1).png",
+ "Itabaiana": "Associação Olímpica de Itabaiana logo.png",
+ "Itacoatiara": "Escudo Itacoatiara FC.png",
+ "Ituano": "Ituano Futebol Clube logo.svg",
+ "Ivinhema": "IvinhemaFC2026.png",
+ "Jataiense": "Associação Esportiva Jataiense 2025(1).png",
+ "Juventude": "Esporte Clube Juventude logo.svg",
+ "Juventus-SP": "CA Juventus logo.svg",
+ "Lago Verde": "LagoVerdeECLogo.png",
+ "Laguna": "Laguna - Simbolo azul 2024.svg",
+ "Lajeadense": "CE Lejaedense (RS).svg",
+ "Luverdense": "Luverdense (3 stars).png",
+ "Madureira": "Madureira EC (RJ).svg",
+ "Maranguape": "Maranguape Futebol Clube 01.png",
+ "Maranhão": "Maranhão Atlético Clube logo.svg",
+ "Marcílio Dias": "ClubeNáuticoMarcílioDias.png",
+ "Maricá": "Maricá Futebol Clube logo.png",
+ "Maringá": "Escudo do Maringá FC 2026.png",
+ "Mirassol": "Mirassol FC logo.png",
+ "Mixto": "Mixto EC.svg",
+ "Monsoon": "Monsoon Futebol Clube logo.png",
+ "Morrinhos": "Morrinhos FC.svg",
+ "Murici SC": "Murici SC.png",
+ "Noroeste": "Esporte Clube Noroeste.svg",
+ "Novo Hamburgo": "Esporte Clube Novo Hamburgo.svg",
+ "Novorizontino": "Grêmio Novorizontino.svg",
+ "Náuas": "Náuas.PNG",
+ "Náutico": "Clube Náutico Capibaribe (2010).svg",
+ "Náutico-RR": "NauticoRR.png",
+ "Olímpico-SE": "Olímpico Itabaianinha.svg",
+ "Operário-MS": "Operario Futebol Clube-MS.svg",
+ "Operário-MT": "CEOV.png",
+ "Operário-PR": "Operário Ferroviário Esporte Clube logo.svg",
+ "Osasco Sporting": "Osasco Sporting.svg",
+ "Pantanal": "FC Pantanal-MS (BRA) 2025.png",
+ "Passo Fundo": "Esporte Clube Passo Fundo logo.svg",
+ "Patriotas": "PatriotasFC.png",
+ "Piauí": "PiauiEsporteClube.jpg",
+ "Plácido de Castro": "Placidodecastrofc.PNG",
+ "Ponte Preta": "Logo AA Ponte Preta.svg",
+ "Portuguesa": "Associação Portuguesa de Desportos.svg",
+ "Portuguesa-RJ": "Associação Atlética Portuguesa-RJ.png",
+ "Progresso": "ProgressoRR.png",
+ "Real Brasília": "RealBrasíliaFC.svg",
+ "Remo": "Clube do Remo.svg",
+ "Resende": "Resende FC logo.png",
+ "River-PI": "R PIAUI.png",
+ "Sampaio Corrêa": "Sampaio Correa Futebol Clube logo.svg",
+ "Santa Cruz": "Santa Cruz Futebol Clube logo.svg",
+ "Santos": "Santos Futebol Clube logo (with stars and crown).png",
+ "Santos-AP": "Santos Futebol Clube (Macapá) logo.png",
+ "Serra-ES": "SFC-512p.png",
+ "Sertãozinho": "Sertãozinho Futebol Clube.svg",
+ "São Bento": "Esporte Clube São Bento logo (2014).png",
+ "São Bernardo": "São Bernardo FC 2020 crest.png",
+ "São Joseense": "São Joseense 2021 logo.png",
+ "São José-RS": "Esporte Clube São José logo.png",
+ "São Paulo": "São Paulo Futebol Clube logo (2022).svg",
+ "São Raimundo-AM": "São Raimundo-AM 2017.png",
+ "Taubaté": "Escudo do Esporte Clube Taubaté.svg",
+ "Tocantinópolis": "Tocantinopolis EC.svg",
+ "Toledo": "ToledoEC2026.png",
+ "Tombense": "Tombense FC.svg",
+ "Trem": "Trem Desportivo Clube (2022).png",
+ "Treze": "Escudo antigo treze.PNG",
+ "Tuna Luso": "Tuna Luso 1903.svg",
+ "Uberaba": "Uberaba.png",
+ "Uberlândia": "Uberlândia Esporte Clube logo.svg",
+ "Velo Clube": "Escudo Oficial da Associação Esportiva Velo Clube Rioclarense.svg",
+ "Vila Nova": "Vila Nova Logo Oficial.svg",
+ "Villa Nova": "Villa Nova AC (Estr) - MG.svg",
+ "Vitória": "Esporte Clube Vitória (2024).svg",
+ "Vitória das Tabocas": "Escudo Oficial da Associação Acadêmica e Desportiva Vitória das Tabocas.png",
+ "Volta Redonda": "Volta Redonda Futebol Clube.svg",
+ "Votuporanguense": "Clube Atlético Votuporanguense.svg",
+ "XV de Piracicaba": "Esporte Clube XV de Novembro de Piracicaba logo.svg",
+ "Ypiranga": "Ypiranga Futebol Clube.png",
+ "Ypiranga-RS": "Ypiranga Futebol Clube.png"
 }

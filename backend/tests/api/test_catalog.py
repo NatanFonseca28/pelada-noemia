@@ -231,6 +231,7 @@ async def test_escudos_do_commons_e_reaproveitamento_da_serie_a(client, admin_he
              (await client.get("/api/catalog/clubs", headers=admin_headers)).json()}
     assert clubs[("BSB", "Avaí")]["crest"].startswith("/api/media/crests/commons-")
     assert clubs[("BSB", "Avaí")]["crest"] == clubs[("SC1", "Avaí")]["crest"]
+    assert clubs[("BSB", "Ceará")]["crest"] == clubs[("CE1", "Ceará")]["crest"] is not None  # mesmo clube, mesmo escudo
     cruz = clubs[("MG1", "Cruzeiro")]["crest"]
     assert cruz == "/api/media/crests/cruz-oficial.webp" or cruz.startswith("/api/media/crests/")
     assert clubs[("BSC", "Floresta")]["crest"] is None  # sem escudo livre confirmado: escudo gerado
