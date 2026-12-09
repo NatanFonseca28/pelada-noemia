@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useCatalogClubs, useCompetitions } from '@/api/catalog'
 import type { TeamItem } from '@/api/types'
 import { Modal, Spinner, TeamShield, cx } from '@/components/ui'
+import { groupCompetitions } from '@/lib/competitions'
 
 /**
  * Escolher na mão o clube de um time já sorteado (de qualquer campeonato do catálogo).
@@ -35,8 +36,12 @@ export function ClubPickerDialog({ team, teams, defaultCompetition, busy, onPick
           <label className="mb-3 flex flex-wrap items-center gap-2 text-sm">
             <span className="font-medium">Campeonato</span>
             <select className="input w-auto" value={code} onChange={(e) => setPicked(e.target.value)}>
-              {available.map((c) => (
-                <option key={c.code} value={c.code}>{c.name}{c.season ? ` ${c.season}` : ''}</option>
+              {groupCompetitions(available).map((g) => (
+                <optgroup key={g.label} label={g.label}>
+                  {g.items.map((c) => (
+                    <option key={c.code} value={c.code}>{c.name}{c.season ? ` ${c.season}` : ''}</option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </label>

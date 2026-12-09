@@ -25,6 +25,14 @@ NATIONAL = {"WC", "EC"}
 # Fora do plano grátis do football-data.org: clubes cadastrados pelo próprio app (migration 0026),
 # com escudo gerado. A sincronização não toca nestes campeonatos.
 LOCAL = {"BSB", "BSC"}
+# Estaduais (migration 0027) ficam entre a Série C e os campeonatos internacionais no seletor
+INTERNATIONAL_OFFSET = 100
+
+
+def sort_order(code: str) -> int:
+    """Posição no seletor: Série A, B e C primeiro; estaduais em seguida; o resto depois."""
+    i = next(i for i, c in enumerate(COMPETITIONS) if c[0] == code)
+    return i if code in {"BSA", *LOCAL} else i + INTERNATIONAL_OFFSET
 
 # shortName da API → nome exibido
 CLUB_NAMES: dict[str, str] = {

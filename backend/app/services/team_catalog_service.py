@@ -17,7 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import get_settings
 from app.core.errors import ValidationError
 from app.domain.draw import TeamIdentity
-from app.domain.team_catalog import COMPETITIONS, LOCAL, club_color, club_name, club_tla
+from app.domain.team_catalog import COMPETITIONS, LOCAL, club_color, club_name, club_tla, sort_order
 from app.models.catalog import CatalogClub, CatalogCompetition
 from app.models.media import MediaFile
 from app.services.storage import sanitize_image
@@ -67,7 +67,8 @@ class TeamCatalogService:
     async def competitions(self) -> list[dict]:
         counts = dict((await self.session.execute(
             select(CatalogClub.competition_code, func.count()).group_by(CatalogClub.competition_code))).all())
-        rows = await self.session.scalars(select(CatalogCompetition).order_by(CatalogCompetition.sort_order))
+        rows = await self.session.scalars(
+            select(CatalogCompetition).order_by(CatalogCompetition.sort_order, CatalogCompetition.code))
         return [{"code": c.code, "name": c.name, "season": c.season, "clubs": counts.get(c.code, 0),
                  "updated_at": c.updated_at} for c in rows]
 
@@ -107,7 +108,7 @@ class TeamCatalogService:
         start = (data.get("season") or {}).get("startDate") or ""
         comp.name = name
         comp.season = int(start[:4]) if start[:4].isdigit() else None
-        comp.sort_order = next(i for i, c in enumerate(COMPETITIONS) if c[0] == code)
+        comp.sort_order = sort_order(code)
         comp.updated_at = datetime.now(UTC)
         await self.session.flush()
 

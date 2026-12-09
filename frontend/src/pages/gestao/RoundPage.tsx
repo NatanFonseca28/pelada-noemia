@@ -10,6 +10,7 @@ import { ClubPickerDialog } from '@/components/rounds/ClubPickerDialog'
 import { DrawHelp, DrawStatus, DrawSteps } from '@/components/rounds/DrawStatus'
 import { ShareButton } from '@/components/ShareButton'
 import { teamsText } from '@/lib/share'
+import { groupCompetitions } from '@/lib/competitions'
 import { useCompetitions } from '@/api/catalog'
 import { BalanceSummary, DRAG_MIME, SharedGoalkeepers, TeamCard } from '@/components/TeamCard'
 import { CreateTournamentPanel } from './CreateTournamentPanel'
@@ -236,8 +237,12 @@ function DrawPanel({ round }: { round: RoundDetail }) {
           <span className="font-medium">Times do sorteio</span>
           <select className="input w-auto" value={chosen} onChange={(e) => setCompetition(e.target.value)} aria-label="Campeonato dos nomes dos times">
             <option value="">Cores (Verde, Azul, Vermelho…)</option>
-            {available.map((c) => (
-              <option key={c.code} value={c.code}>{c.name}{c.season ? ` ${c.season}` : ''} · {c.clubs} times</option>
+            {groupCompetitions(available).map((g) => (
+              <optgroup key={g.label} label={g.label}>
+                {g.items.map((c) => (
+                  <option key={c.code} value={c.code}>{c.name}{c.season ? ` ${c.season}` : ''} · {c.clubs} times</option>
+                ))}
+              </optgroup>
             ))}
           </select>
           {competitions.data && available.length === 0 && (

@@ -1,0 +1,3082 @@
+{
+ "divisions": [
+  {
+   "state": "AC",
+   "level": 1,
+   "name": "Acreano",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Independência-AC",
+     "tla": "IND",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Galvez",
+     "tla": "GAL",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Vasco-AC",
+     "tla": "VAS",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Adesg",
+     "tla": "ADE",
+     "color": "#1f7a3a"
+    },
+    {
+     "name": "Humaitá",
+     "tla": "HUM",
+     "color": "#1e2a5a"
+    },
+    {
+     "name": "Rio Branco-AC",
+     "tla": "RIO",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Santa Cruz-AC",
+     "tla": "SCR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "São Francisco-AC",
+     "tla": "SFR",
+     "color": "#56b4e9"
+    }
+   ],
+   "sources": [
+    "https://ffac.com.br/noticia/ffac-divulga-a-tabela-detalhada-do-campeonato-acreano2026"
+   ]
+  },
+  {
+   "state": "AC",
+   "level": 2,
+   "name": "Acreano Série B",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Atlético Acreano",
+     "tla": "ATL",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Andirá",
+     "tla": "AND",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Náuas",
+     "tla": "NAU",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Plácido de Castro",
+     "tla": "PLA",
+     "color": "#f4c20d"
+    }
+   ],
+   "sources": [
+    "https://www.sofascore.com/football/tournament/brazil/acreano-serie-b/28208",
+    "https://www.ffac.com.br/equipe/atletico-acreano",
+    "https://ffac.com.br/partida/1090"
+   ]
+  },
+  {
+   "state": "AL",
+   "level": 1,
+   "name": "Alagoano",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "CRB",
+     "tla": "CRB",
+     "color": "#c8102e"
+    },
+    {
+     "name": "CSA",
+     "tla": "CSA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "ASA",
+     "tla": "ASA",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Coruripe",
+     "tla": "COR",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "CSE",
+     "tla": "CSE",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Penedense",
+     "tla": "PEN",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Cruzeiro de Arapiraca",
+     "tla": "CRU",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Murici SC",
+     "tla": "MUR",
+     "color": "#1d4ed8"
+    }
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Alagoano",
+    "https://www.tnh1.com.br/noticia/nid/time-do-interior-desiste-de-disputar-o-alagoano-2026-veja-quem-herda-a-vaga/"
+   ]
+  },
+  {
+   "state": "AL",
+   "level": 2,
+   "name": "Alagoano Série B",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Desportivo Aliança",
+     "tla": "ALI",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "FF Sport",
+     "tla": "FFS",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Jaciobá",
+     "tla": "JAC",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Miguelense",
+     "tla": "MIG",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "São Domingos-AL",
+     "tla": "SDO",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Sporting Teotônio",
+     "tla": "SPT",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Zumbi",
+     "tla": "ZUM",
+     "color": "#1f2937"
+    }
+   ],
+   "sources": [
+    "https://radiosampaio.com.br/faf-realiza-conselho-arbitral-do-campeonato-alagoano-serie-b-2026/",
+    "https://www.futeboldealagoas.net/novo/post/sporting-teotonio-conquista-o-campeonato-alagoano-serie-b-2026-e-garante-vaga-no-alagoano-centenario-2027"
+   ]
+  },
+  {
+   "state": "AM",
+   "level": 1,
+   "name": "Amazonense",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Amazonas",
+     "tla": "AMA",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Manaus",
+     "tla": "MAN",
+     "color": "#1f7a3a"
+    },
+    {
+     "name": "Manauara",
+     "tla": "MNR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Nacional-AM",
+     "tla": "NAC",
+     "color": "#1e2a5a"
+    },
+    {
+     "name": "São Raimundo-AM",
+     "tla": "SRA",
+     "color": "#56b4e9"
+    },
+    {
+     "name": "Princesa do Solimões",
+     "tla": "PRI",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Parintins",
+     "tla": "PAR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Itacoatiara",
+     "tla": "ITA",
+     "color": "#ea580c"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Amazonense_de_Futebol_de_2026"
+   ]
+  },
+  {
+   "state": "AM",
+   "level": 2,
+   "name": "Amazonense Série B",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "RB do Norte",
+     "tla": "RBN",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Fast Clube",
+     "tla": "FAS",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Operário-AM",
+     "tla": "OPE",
+     "color": "#1f2937"
+    },
+    {
+     "name": "CDC",
+     "tla": "CDC",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Cliper",
+     "tla": "CLI",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Unidos do Alvorada",
+     "tla": "UNA",
+     "color": "#1f7a3a"
+    },
+    {
+     "name": "Penarol-AM",
+     "tla": "PEN",
+     "color": "#f4c20d"
+    }
+   ],
+   "sources": [
+    "https://fafamazonas.com.br/site/campeonato/amazonense-serie-b-2026/3/"
+   ]
+  },
+  {
+   "state": "AP",
+   "level": 1,
+   "name": "Amapaense",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "São José-AP",
+     "tla": "SJO",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Oratório",
+     "tla": "ORA",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Santos-AP",
+     "tla": "SAN",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Independente-AP",
+     "tla": "IND",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Trem",
+     "tla": "TRE",
+     "color": "#7a1f2b"
+    },
+    {
+     "name": "Ypiranga-AP",
+     "tla": "YPI",
+     "color": "#1f7a3a"
+    },
+    {
+     "name": "Macapá",
+     "tla": "MAC",
+     "color": "#1e2a5a"
+    },
+    {
+     "name": "Cristal-AP",
+     "tla": "CRI",
+     "color": "#56b4e9"
+    }
+   ],
+   "sources": [
+    "https://www.futebolinterior.com.br/campeonato/amapaense-2026/",
+    "https://www.worldfootball.net/competition/co15506/brazil-campeonato-amapaense-ap/se109114/2026/results-and-standings/"
+   ]
+  },
+  {
+   "state": "AP",
+   "level": 2,
+   "name": "Amapaense Série B",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Lagoa",
+     "tla": "LAG",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Cruzeiro-AP",
+     "tla": "CRU",
+     "color": "#1e2a5a"
+    },
+    {
+     "name": "Renovação",
+     "tla": "REN",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Latitude Zero",
+     "tla": "LAT",
+     "color": "#ea580c"
+    },
+    {
+     "name": "Santana-AP",
+     "tla": "SAN",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Portuguesa-AP",
+     "tla": "POR",
+     "color": "#1f7a3a"
+    },
+    {
+     "name": "Canário",
+     "tla": "CAN",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Baré-AP",
+     "tla": "BAR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Mazagão",
+     "tla": "MAZ",
+     "color": "#1f7a3a"
+    },
+    {
+     "name": "Adec",
+     "tla": "ADE",
+     "color": "#56b4e9"
+    },
+    {
+     "name": "Rio Norte",
+     "tla": "RNO",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "São Paulo-AP",
+     "tla": "SAO",
+     "color": "#1f2937"
+    }
+   ],
+   "sources": [
+    "https://www.diariodoamapa.com.br/cadernos/esportes/amapazao-serie-b-2026-define-grupos-e-reune-12-clubes-na-disputa-pelo-acesso/"
+   ]
+  },
+  {
+   "state": "BA",
+   "level": 1,
+   "name": "Baiano",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Atlético de Alagoinhas",
+     "tla": "ATL",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Bahia",
+     "tla": "BAH",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Bahia de Feira",
+     "tla": "BFE",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Barcelona de Ilhéus",
+     "tla": "BAR",
+     "color": "#1e2a5a"
+    },
+    {
+     "name": "Galícia",
+     "tla": "GAL",
+     "color": "#56b4e9"
+    },
+    {
+     "name": "Jacuipense",
+     "tla": "JAC",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Jequié",
+     "tla": "JEQ",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Juazeirense",
+     "tla": "JUA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Porto-BA",
+     "tla": "POR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Vitória",
+     "tla": "VIT",
+     "color": "#c8102e"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Baiano_de_Futebol_de_2026"
+   ]
+  },
+  {
+   "state": "BA",
+   "level": 2,
+   "name": "Baiano Série B",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Barreiras",
+     "tla": "BRR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Camaçari",
+     "tla": "CAM",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Feira FC",
+     "tla": "FEI",
+     "color": "#1e2a5a"
+    },
+    {
+     "name": "Fluminense de Feira",
+     "tla": "FLU",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Grapiúna",
+     "tla": "GRA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Jacobina",
+     "tla": "JAB",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Leônico",
+     "tla": "LEO",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Redenção",
+     "tla": "RED",
+     "color": "#c8102e"
+    },
+    {
+     "name": "SSA FC",
+     "tla": "SSA",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Vitória da Conquista",
+     "tla": "VDC",
+     "color": "#1e2a5a"
+    }
+   ],
+   "sources": [
+    "https://www.bahianoticias.com.br/esportes/noticia/78505-guia-da-serie-b-do-baianao-2026-saiba-detalhes-de-cada-um-dos-10-participantes"
+   ]
+  },
+  {
+   "state": "CE",
+   "level": 1,
+   "name": "Cearense",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Ceará",
+     "tla": "CEA",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Fortaleza",
+     "tla": "FOR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Ferroviário",
+     "tla": "FER",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Floresta",
+     "tla": "FLO",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Tirol",
+     "tla": "TIR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Horizonte",
+     "tla": "HOR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Iguatu",
+     "tla": "IGU",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Maracanã-CE",
+     "tla": "MAR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Maranguape",
+     "tla": "MRG",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Quixadá",
+     "tla": "QUI",
+     "color": "#c8102e"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Cearense_de_Futebol_de_2026"
+   ]
+  },
+  {
+   "state": "CE",
+   "level": 2,
+   "name": "Cearense Série B",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Barbalha",
+     "tla": "BAR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Cariri",
+     "tla": "CAR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Crato",
+     "tla": "CRA",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Guarani de Juazeiro",
+     "tla": "GUJ",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Icasa",
+     "tla": "ICA",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Itapipoca",
+     "tla": "ITP",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Caucaia",
+     "tla": "CAU",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Atlético-CE",
+     "tla": "ATL",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Crateús",
+     "tla": "CRT",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Guarany de Sobral",
+     "tla": "GSO",
+     "color": "#1f2937"
+    }
+   ],
+   "sources": [
+    "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/vladimir-marques/serie-b-do-cearense-2026-tem-regulamento-definido-veja-quando-comeca-e-clubes-participantes-1.3719095",
+    "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/vladimir-marques/apos-termino-das-3-divisoes-do-cearense-veja-integrantes-das-series-a-e-b-e-provaveis-da-c-em-2027-1.3794686"
+   ]
+  },
+  {
+   "state": "DF",
+   "level": 1,
+   "name": "Candangão",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Aruc",
+     "tla": "ARU",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Brasília",
+     "tla": "BRA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Brasiliense",
+     "tla": "BSE",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Capital-DF",
+     "tla": "CAP",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Ceilândia",
+     "tla": "CEI",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Gama",
+     "tla": "GAM",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Paranoá",
+     "tla": "PAR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Real Brasília",
+     "tla": "RBR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Samambaia",
+     "tla": "SAM",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Sobradinho",
+     "tla": "SOB",
+     "color": "#f4c20d"
+    }
+   ],
+   "sources": [
+    "https://www.metropoles.com/esportes/confira-o-guia-completo-das-equipes-que-disputam-o-candangao-2026",
+    "https://jornaldebrasilia.com.br/torcida/candangao-2026-comeca-com-novidade-do-var-confira-os-clubes-que-disputam-titulo"
+   ]
+  },
+  {
+   "state": "DF",
+   "level": 2,
+   "name": "Candangão Segunda Divisão",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Canaã",
+     "tla": "CAN",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Candango",
+     "tla": "CDG",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Greval",
+     "tla": "GRE",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Legião",
+     "tla": "LEG",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Luziânia",
+     "tla": "LUZ",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Planaltina",
+     "tla": "PLA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Taguatinga",
+     "tla": "TAG",
+     "color": "#c8102e"
+    }
+   ],
+   "sources": [
+    "https://www.correiobraziliense.com.br/esportes/2026/07/7457305-arbitral-define-regulamento-e-jogos-da-segundinha-do-candangao-de-2026.html"
+   ]
+  },
+  {
+   "state": "ES",
+   "level": 1,
+   "name": "Capixaba",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Capixaba SC",
+     "tla": "CAP",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Desportiva Ferroviária",
+     "tla": "DES",
+     "color": "#7a1f2b"
+    },
+    {
+     "name": "Forte-ES",
+     "tla": "FOR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Porto Vitória",
+     "tla": "POR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Real Noroeste-ES",
+     "tla": "REA",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Rio Branco-ES",
+     "tla": "RBR",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Rio Branco-VN",
+     "tla": "RVN",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Serra-ES",
+     "tla": "SER",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Vilavelhense",
+     "tla": "VIL",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Vitória-ES",
+     "tla": "VIT",
+     "color": "#1d4ed8"
+    }
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Capixaba",
+    "https://rsssfbrasil.com/tablesae/es2026.htm"
+   ]
+  },
+  {
+   "state": "ES",
+   "level": 2,
+   "name": "Capixaba Série B",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Linhares FC",
+     "tla": "LIN",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Doze",
+     "tla": "DOZ",
+     "color": "#c8102e"
+    },
+    {
+     "name": "CTE/Colatina",
+     "tla": "CTE",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "GEL",
+     "tla": "GEL",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Audax São Mateus",
+     "tla": "AUD",
+     "color": "#ea580c"
+    },
+    {
+     "name": "Rive",
+     "tla": "RIV",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Estrela do Norte",
+     "tla": "EST",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Tupy-ES",
+     "tla": "TUP",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Pinheiros-ES",
+     "tla": "PIN",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Sport-ES",
+     "tla": "SPO",
+     "color": "#c8102e"
+    }
+   ],
+   "sources": [
+    "https://www.agazeta.com.br/futebol-capixaba/fes-divulga-tabela-da-serie-b-do-campeonato-capixaba-2026-0426"
+   ]
+  },
+  {
+   "state": "GO",
+   "level": 1,
+   "name": "Goiano",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Abecat",
+     "tla": "ABE",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Anapolina",
+     "tla": "ANA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Anápolis",
+     "tla": "ANP",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Aparecidense",
+     "tla": "APA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Atlético-GO",
+     "tla": "ACG",
+     "color": "#c8102e"
+    },
+    {
+     "name": "CRAC",
+     "tla": "CRA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Centro Oeste",
+     "tla": "CEO",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Goiatuba",
+     "tla": "GTB",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Goiás",
+     "tla": "GOI",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Inhumas",
+     "tla": "INH",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Jataiense",
+     "tla": "JAT",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Vila Nova",
+     "tla": "VIL",
+     "color": "#c8102e"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Goiano_de_Futebol_de_2026",
+    "https://opopular.com.br/esporte/veja-os-grupos-do-goian-o-2026-1.3338742"
+   ]
+  },
+  {
+   "state": "GO",
+   "level": 2,
+   "name": "Goiano Divisão de Acesso",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Bom Jesus",
+     "tla": "BJE",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Goianésia",
+     "tla": "GNS",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Goiânia",
+     "tla": "GNI",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Grêmio Anápolis",
+     "tla": "GAN",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Mineiros",
+     "tla": "MIN",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Morrinhos",
+     "tla": "MOR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Rio Verde",
+     "tla": "RVE",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "São Luiz-GO",
+     "tla": "SLU",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Trindade",
+     "tla": "TRI",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Tupy-GO",
+     "tla": "TUP",
+     "color": "#1d4ed8"
+    }
+   ],
+   "sources": [
+    "https://www.futebolinterior.com.br/so-fi-time-conquista-acesso-em-goias-com-duas-rodadas-de-antecedencia/"
+   ]
+  },
+  {
+   "state": "MA",
+   "level": 1,
+   "name": "Maranhense",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Maranhão",
+     "tla": "MAR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Imperatriz",
+     "tla": "IMP",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "IAPE",
+     "tla": "IAP",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Sampaio Corrêa",
+     "tla": "SAM",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Moto Club",
+     "tla": "MOT",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Tuntum",
+     "tla": "TUN",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Luminense",
+     "tla": "LUM",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "ITZ Sport",
+     "tla": "ITZ",
+     "color": "#1f2937"
+    }
+   ],
+   "sources": [
+    "https://m.imirante.com/esporte/maranhao/amp/2025/10/20/campeonato-maranhense-2026-confira-como-esta-o-planejamento-dos-oito-clubes"
+   ]
+  },
+  {
+   "state": "MA",
+   "level": 2,
+   "name": "Maranhense Série B",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Americano-MA",
+     "tla": "AMR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Araioses/Real Resenha",
+     "tla": "ARA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Expressinho",
+     "tla": "EXP",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "São José de Ribamar",
+     "tla": "SJR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "São Luís",
+     "tla": "SLU",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Tupan",
+     "tla": "TUP",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Lago Verde",
+     "tla": "LAG",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Viana",
+     "tla": "VIA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Pinheiro",
+     "tla": "PIN",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Cordino",
+     "tla": "COR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Balsas",
+     "tla": "BAL",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Timon",
+     "tla": "TIM",
+     "color": "#c8102e"
+    }
+   ],
+   "sources": [
+    "https://imirante.com/esporte/sao-luis/2026/03/22/fmf-confirma-participantes-e-formula-de-disputa-do-maranhense-serie-b-2026",
+    "https://m.imirante.com/esporte/sao-luis/2026/07/06/definidos-os-confrontos-das-quartas-da-segundinha-maranhense"
+   ]
+  },
+  {
+   "state": "MG",
+   "level": 1,
+   "name": "Mineiro",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "América-MG",
+     "tla": "AME",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Athletic",
+     "tla": "ATH",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Atlético-MG",
+     "tla": "CAM",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Betim",
+     "tla": "BET",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Cruzeiro",
+     "tla": "CRU",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Democrata-GV",
+     "tla": "DEM",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Itabirito",
+     "tla": "ITA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "North",
+     "tla": "NOR",
+     "color": "#1e2a5a"
+    },
+    {
+     "name": "Pouso Alegre",
+     "tla": "PAF",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Tombense",
+     "tla": "TOM",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Uberlândia",
+     "tla": "UBE",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "URT",
+     "tla": "URT",
+     "color": "#1d4ed8"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Mineiro_de_Futebol_de_2026_-_M%C3%B3dulo_I"
+   ]
+  },
+  {
+   "state": "MG",
+   "level": 2,
+   "name": "Mineiro Módulo II",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Aymorés",
+     "tla": "AYM",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Boa Esporte",
+     "tla": "BOA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Caldense",
+     "tla": "CAL",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Coimbra",
+     "tla": "COI",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Democrata-SL",
+     "tla": "DSL",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Guarani-MG",
+     "tla": "GUA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Ipatinga",
+     "tla": "IPA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Mamoré",
+     "tla": "MAM",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Patrocinense",
+     "tla": "PAT",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Uberaba",
+     "tla": "UBA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Valeriodoce",
+     "tla": "VAL",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Villa Nova",
+     "tla": "VIL",
+     "color": "#c8102e"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Mineiro_de_Futebol_de_2026_-_M%C3%B3dulo_II"
+   ]
+  },
+  {
+   "state": "MS",
+   "level": 1,
+   "name": "Sul-Mato-Grossense",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Operário-MS",
+     "tla": "OPE",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Ivinhema",
+     "tla": "IVI",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Pantanal",
+     "tla": "PAN",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Corumbaense",
+     "tla": "COR",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Costa Rica-MS",
+     "tla": "CRI",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Naviraiense",
+     "tla": "NAV",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Águia Negra",
+     "tla": "AGN",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Dourados",
+     "tla": "DOU",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Bataguassu",
+     "tla": "BAT",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "CR Aquidauana",
+     "tla": "CRA",
+     "color": "#1d4ed8"
+    }
+   ],
+   "sources": [
+    "https://correiodoestado.com.br/esportes/campeonato-sul-mato-grossense-comeca-neste-domingo/460705/"
+   ]
+  },
+  {
+   "state": "MS",
+   "level": 2,
+   "name": "Sul-Mato-Grossense Série B",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Aquidauanense",
+     "tla": "AQU",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Comercial-MS",
+     "tla": "COM",
+     "color": "#c8102e"
+    },
+    {
+     "name": "7 de Setembro",
+     "tla": "SET",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Campo Grande-MS",
+     "tla": "CGR",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "São Gabriel",
+     "tla": "SGA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "CEU ABC",
+     "tla": "ABC",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Taveirópolis",
+     "tla": "TAV",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Misto-MS",
+     "tla": "MIS",
+     "color": "#1f2937"
+    }
+   ],
+   "sources": [
+    "https://www.campograndenews.com.br/esportes/com-2-vagas-em-jogo-serie-b-comeca-amanha-com-pontos-corridos-e-turno-unico"
+   ]
+  },
+  {
+   "state": "MT",
+   "level": 1,
+   "name": "Mato-Grossense",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Chapada",
+     "tla": "CHA",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Cuiabá",
+     "tla": "CUI",
+     "color": "#1f7a3a"
+    },
+    {
+     "name": "Luverdense",
+     "tla": "LUV",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Mixto",
+     "tla": "MIX",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Nova Mutum",
+     "tla": "NMU",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Operário-MT",
+     "tla": "OPE",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Primavera",
+     "tla": "PRI",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Sport Sinop",
+     "tla": "SSI",
+     "color": "#c8102e"
+    },
+    {
+     "name": "União-MT",
+     "tla": "UNI",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Várzea Grande",
+     "tla": "VGR",
+     "color": "#1d4ed8"
+    }
+   ],
+   "sources": [
+    "https://www.olharesportivo.com.br/fmf-divulga-tabela-da-primeira-fase-do-campeonato-mato-grossense-2026",
+    "https://www.agoramt.com.br/2025/12/fmf-divulga-tabela-completa-da-primeira-fase-do-campeonato-mato-grossense-2026/"
+   ]
+  },
+  {
+   "state": "MT",
+   "level": 2,
+   "name": "Mato-Grossense Segunda Divisão",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Campo Novo",
+     "tla": "CNO",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Santa Cruz-MT",
+     "tla": "SCR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Sinop",
+     "tla": "SIN",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Sorriso FC",
+     "tla": "SFC",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Sorriso EC",
+     "tla": "SEC",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Atlético-MT",
+     "tla": "ATL",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Ação",
+     "tla": "ACA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Paulistano-MT",
+     "tla": "PAU",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Uirapuru",
+     "tla": "UIR",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Cacerense",
+     "tla": "CAC",
+     "color": "#1f9d55"
+    }
+   ],
+   "sources": [
+    "https://www.olharesportivo.com.br/fmf-divulga-tabela-e-regulamento-da-2%C2%AA-divis%C3%A3o-do-mato-grossense-2026",
+    "https://www.fmfmt.com.br/pt/noticias/view.php?id=2112"
+   ]
+  },
+  {
+   "state": "PA",
+   "level": 1,
+   "name": "Parazão",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Paysandu",
+     "tla": "PAY",
+     "color": "#56b4e9"
+    },
+    {
+     "name": "Remo",
+     "tla": "REM",
+     "color": "#1e2a5a"
+    },
+    {
+     "name": "Tuna Luso",
+     "tla": "TUN",
+     "color": "#1f7a3a"
+    },
+    {
+     "name": "Águia de Marabá",
+     "tla": "AGU",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Amazônia Independente",
+     "tla": "AMZ",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Bragantino-PA",
+     "tla": "BRA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Cametá",
+     "tla": "CAM",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Capitão Poço",
+     "tla": "CPO",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Castanhal",
+     "tla": "CAS",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Santa Rosa",
+     "tla": "SRO",
+     "color": "#c8102e"
+    },
+    {
+     "name": "São Francisco-PA",
+     "tla": "SFR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "São Raimundo-PA",
+     "tla": "SRA",
+     "color": "#1f7a3a"
+    }
+   ],
+   "sources": [
+    "https://dol.com.br/esporte/esporte-para/916595/definidos-os-12-clubes-que-disputarao-o-parazao-2026-confira",
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Paraense"
+   ]
+  },
+  {
+   "state": "PA",
+   "level": 2,
+   "name": "Paraense Série A2",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Caeté",
+     "tla": "CAE",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Canaã",
+     "tla": "CAN",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Santos Athletico",
+     "tla": "SAN",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Atlético Marajó",
+     "tla": "AMJ",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Paragominas",
+     "tla": "PAR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Urumajó",
+     "tla": "URU",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Independente Tucuruí",
+     "tla": "IND",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Izabelense",
+     "tla": "IZA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "União Paraense",
+     "tla": "UNI",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Atlético Paraense",
+     "tla": "ATP",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Carajás",
+     "tla": "CAR",
+     "color": "#1f7a3a"
+    },
+    {
+     "name": "Itupiranga",
+     "tla": "ITU",
+     "color": "#f4c20d"
+    }
+   ],
+   "sources": [
+    "https://www.oliberal.com/esportes/serie-a2-do-parazao-comeca-com-goleada-e-jogos-equilibrados-na-rodada-inicial-veja-resultados-1.1114816"
+   ]
+  },
+  {
+   "state": "PB",
+   "level": 1,
+   "name": "Paraibano",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Atlético Cajazeirense",
+     "tla": "ACJ",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Botafogo-PB",
+     "tla": "BOT",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Campinense",
+     "tla": "CAM",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Confiança-PB",
+     "tla": "CON",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Esporte de Patos",
+     "tla": "ESP",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Nacional de Patos",
+     "tla": "NAC",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Pombal",
+     "tla": "POM",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Serra Branca",
+     "tla": "SER",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Sousa",
+     "tla": "SOU",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Treze",
+     "tla": "TRE",
+     "color": "#1f2937"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Paraibano_de_Futebol_de_2026"
+   ]
+  },
+  {
+   "state": "PB",
+   "level": 2,
+   "name": "Paraibano 2ª Divisão",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Auto Esporte-PB",
+     "tla": "AUT",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Spartax",
+     "tla": "SPX",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Cruzeiro-PB",
+     "tla": "CRU",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Femar",
+     "tla": "FEM",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "São Paulo Crystal",
+     "tla": "SPC",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Atlético Santa Rita",
+     "tla": "ASR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Picuiense",
+     "tla": "PIC",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Sport-PB",
+     "tla": "SPO",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Desportiva Guarabira",
+     "tla": "GUA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Serrano-PB",
+     "tla": "SRR",
+     "color": "#1f9d55"
+    }
+   ],
+   "sources": [
+    "https://jornaldaparaiba.com.br/esportes/mapa-2a-divisao-campeonato-paraibano-2026"
+   ]
+  },
+  {
+   "state": "PE",
+   "level": 1,
+   "name": "Pernambucano",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Sport",
+     "tla": "SPT",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Náutico",
+     "tla": "NAU",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Santa Cruz",
+     "tla": "SCR",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Retrô",
+     "tla": "RET",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Vitória das Tabocas",
+     "tla": "VTA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Maguary",
+     "tla": "MAG",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Jaguar",
+     "tla": "JAG",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Decisão",
+     "tla": "DEC",
+     "color": "#1d4ed8"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Pernambucano_de_Futebol_de_2026"
+   ]
+  },
+  {
+   "state": "PI",
+   "level": 1,
+   "name": "Piauiense",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Altos",
+     "tla": "ALT",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Fluminense-PI",
+     "tla": "FLU",
+     "color": "#7a1f2b"
+    },
+    {
+     "name": "Piauí",
+     "tla": "PIA",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Parnahyba",
+     "tla": "PAR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Oeirense",
+     "tla": "OEI",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Corisabbá",
+     "tla": "COR",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Teresina",
+     "tla": "TER",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Atlético-PI",
+     "tla": "ATL",
+     "color": "#c8102e"
+    }
+   ],
+   "sources": [
+    "https://ne45.com.br/2025/11/26/piauiense-2026-tabela-jogos-detalhada/",
+    "https://www.gp1.com.br/tabelas/campeonato-piauiense/"
+   ]
+  },
+  {
+   "state": "PI",
+   "level": 2,
+   "name": "Piauiense Série B",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "4 de Julho",
+     "tla": "QJU",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Caiçara",
+     "tla": "CAI",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Comercial-PI",
+     "tla": "COM",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Flamengo-PI",
+     "tla": "FLA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Picos",
+     "tla": "PIC",
+     "color": "#c8102e"
+    },
+    {
+     "name": "River-PI",
+     "tla": "RIV",
+     "color": "#c8102e"
+    }
+   ],
+   "sources": [
+    "https://www.gp1.com.br/esportes/noticia/2026/7/31/ffp-divulga-tabela-detalhada-da-serie-b-do-campeonato-piauiense-2026-628363.html"
+   ]
+  },
+  {
+   "state": "PR",
+   "level": 1,
+   "name": "Paranaense",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Andraus",
+     "tla": "AND",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Athletico-PR",
+     "tla": "CAP",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Azuriz",
+     "tla": "AZU",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "FC Cascavel",
+     "tla": "FCC",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Cianorte",
+     "tla": "CIA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Coritiba",
+     "tla": "CFC",
+     "color": "#1f7a3a"
+    },
+    {
+     "name": "Foz do Iguaçu",
+     "tla": "FOZ",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Galo Maringá",
+     "tla": "GAL",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Londrina",
+     "tla": "LEC",
+     "color": "#56b4e9"
+    },
+    {
+     "name": "Maringá",
+     "tla": "MAR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Operário-PR",
+     "tla": "OPE",
+     "color": "#1f2937"
+    },
+    {
+     "name": "São Joseense",
+     "tla": "SJS",
+     "color": "#1d4ed8"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Paranaense_de_Futebol_de_2026",
+    "https://www.umdoisesportes.com.br/futebol-paranaense/campeonato-paranaense-2026-clubes-participantes/"
+   ]
+  },
+  {
+   "state": "PR",
+   "level": 2,
+   "name": "Paranaense Segunda Divisão",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Araucária",
+     "tla": "ARA",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Batel",
+     "tla": "BAT",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Laranja Mecânica",
+     "tla": "LAR",
+     "color": "#ea580c"
+    },
+    {
+     "name": "Nacional-PR",
+     "tla": "NAC",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Paraná Clube",
+     "tla": "PAR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Paranavaí",
+     "tla": "PVI",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Patriotas",
+     "tla": "PAT",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Prudentópolis",
+     "tla": "PRU",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Rio Branco-PR",
+     "tla": "RBR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Toledo",
+     "tla": "TOL",
+     "color": "#1f9d55"
+    }
+   ],
+   "sources": [
+    "https://www.lance.com.br/futebol-nacional/fpf-divulga-tabela-da-segunda-divisao-do-paranaense-para-2026.html"
+   ]
+  },
+  {
+   "state": "RJ",
+   "level": 1,
+   "name": "Carioca",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Bangu",
+     "tla": "BAN",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Boavista-RJ",
+     "tla": "BOA",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Botafogo",
+     "tla": "BOT",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Flamengo",
+     "tla": "FLA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Fluminense",
+     "tla": "FLU",
+     "color": "#7a1f2b"
+    },
+    {
+     "name": "Madureira",
+     "tla": "MAD",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Maricá",
+     "tla": "MAR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Nova Iguaçu",
+     "tla": "NIG",
+     "color": "#ea580c"
+    },
+    {
+     "name": "Portuguesa-RJ",
+     "tla": "POR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Sampaio Corrêa-RJ",
+     "tla": "SAM",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Vasco",
+     "tla": "VAS",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Volta Redonda",
+     "tla": "VRE",
+     "color": "#f4c20d"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Carioca_de_Futebol_de_2026"
+   ]
+  },
+  {
+   "state": "RJ",
+   "level": 2,
+   "name": "Carioca A2",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "America-RJ",
+     "tla": "AME",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Americano",
+     "tla": "AMC",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Araruama",
+     "tla": "ARA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Audax Rio",
+     "tla": "AUD",
+     "color": "#ea580c"
+    },
+    {
+     "name": "Bonsucesso",
+     "tla": "BON",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Cabofriense",
+     "tla": "CAB",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Maricá",
+     "tla": "MAR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Olaria",
+     "tla": "OLA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Pérolas Negras",
+     "tla": "PNE",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Resende",
+     "tla": "RES",
+     "color": "#1f2937"
+    },
+    {
+     "name": "São Gonçalo",
+     "tla": "SGO",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Serrano-RJ",
+     "tla": "SER",
+     "color": "#1d4ed8"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Carioca_de_Futebol_de_2026_-_S%C3%A9rie_A2"
+   ]
+  },
+  {
+   "state": "RN",
+   "level": 1,
+   "name": "Potiguar",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "ABC",
+     "tla": "ABC",
+     "color": "#1f2937"
+    },
+    {
+     "name": "América-RN",
+     "tla": "AME",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Globo-RN",
+     "tla": "GLO",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Laguna",
+     "tla": "LAG",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Potiguar de Mossoró",
+     "tla": "POT",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Santa Cruz-RN",
+     "tla": "SCR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "QFC",
+     "tla": "QFC",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Potyguar Seridoense",
+     "tla": "PSE",
+     "color": "#1f9d55"
+    }
+   ],
+   "sources": [
+    "https://www.api-futebol.com.br/campeonato/campeonato-potiguar/2026",
+    "https://www.gp1.com.br/tabelas/campeonato-potiguar/",
+    "https://tribunadonorte.com.br/?p=870901"
+   ]
+  },
+  {
+   "state": "RN",
+   "level": 2,
+   "name": "Potiguar 2ª Divisão",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Alecrim",
+     "tla": "ALE",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Baraúnas",
+     "tla": "BAU",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Palmeira-RN",
+     "tla": "PAL",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Mossoró",
+     "tla": "MOS",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Visão Celeste",
+     "tla": "VIS",
+     "color": "#56b4e9"
+    },
+    {
+     "name": "Parnamirim",
+     "tla": "PAR",
+     "color": "#1d4ed8"
+    }
+   ],
+   "sources": [
+    "https://agorarn.com.br/esporte/segunda-divisao-potiguar-seis-clubes-setembro/"
+   ]
+  },
+  {
+   "state": "RO",
+   "level": 1,
+   "name": "Rondoniense",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Barcelona-RO",
+     "tla": "BAR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Genus",
+     "tla": "GEN",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Guaporé",
+     "tla": "GUA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Ji-Paraná",
+     "tla": "JIP",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Porto Velho",
+     "tla": "POR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Rondoniense",
+     "tla": "RON",
+     "color": "#1f7a3a"
+    },
+    {
+     "name": "União Cacoalense",
+     "tla": "UCA",
+     "color": "#c8102e"
+    }
+   ],
+   "sources": [
+    "https://ncnews.com.br/2026/01/22/confira-a-tabela-do-campeonato-rondoniense-de-futebol-apos-os-jogos-da-segunda-rodada/",
+    "https://folhadevilhena.com.br/23/09/2026/vilhena-perde-a-final-mas-garante-vaga-na-elite-rondoniense-de-2027/"
+   ]
+  },
+  {
+   "state": "RO",
+   "level": 2,
+   "name": "Rondoniense Série B",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Rolim de Moura",
+     "tla": "ROL",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Vilhena",
+     "tla": "VIL",
+     "color": "#c8102e"
+    }
+   ],
+   "sources": [
+    "https://www.rondonianoar.com.br/rolim-de-moura-goleia-vec-por-5-a-1-e-abre-grande-vantagem-na-final-do-rondoniense-serie-b/",
+    "https://folhadevilhena.com.br/23/09/2026/vilhena-perde-a-final-mas-garante-vaga-na-elite-rondoniense-de-2027/"
+   ]
+  },
+  {
+   "state": "RR",
+   "level": 1,
+   "name": "Roraimense",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Atlético Roraima",
+     "tla": "ATR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Baré",
+     "tla": "BAR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "GAS",
+     "tla": "GAS",
+     "color": "#56b4e9"
+    },
+    {
+     "name": "Monte Roraima",
+     "tla": "MON",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Náutico-RR",
+     "tla": "NAU",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Progresso",
+     "tla": "PRO",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Rio Negro-RR",
+     "tla": "RNE",
+     "color": "#1f2937"
+    },
+    {
+     "name": "River-RR",
+     "tla": "RIV",
+     "color": "#c8102e"
+    },
+    {
+     "name": "São Raimundo-RR",
+     "tla": "SRA",
+     "color": "#1d4ed8"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Roraimense_de_Futebol_de_2026"
+   ]
+  },
+  {
+   "state": "RS",
+   "level": 1,
+   "name": "Gauchão",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Avenida",
+     "tla": "AVE",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Caxias",
+     "tla": "CAX",
+     "color": "#7a1f2b"
+    },
+    {
+     "name": "Grêmio",
+     "tla": "GRE",
+     "color": "#56b4e9"
+    },
+    {
+     "name": "Guarany de Bagé",
+     "tla": "GUA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Internacional",
+     "tla": "INT",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Inter de Santa Maria",
+     "tla": "ISM",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Juventude",
+     "tla": "JUV",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Monsoon",
+     "tla": "MON",
+     "color": "#1e2a5a"
+    },
+    {
+     "name": "Novo Hamburgo",
+     "tla": "NHA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "São José-RS",
+     "tla": "SJO",
+     "color": "#1e2a5a"
+    },
+    {
+     "name": "São Luiz",
+     "tla": "SLU",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Ypiranga-RS",
+     "tla": "YPI",
+     "color": "#f4c20d"
+    }
+   ],
+   "sources": [
+    "https://www.fgf.com.br/public/uploads/noticias/693caa950a28d-Gauchão SUPERBET 2026 - REC_251212_205059.pdf",
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Ga%C3%BAcho"
+   ]
+  },
+  {
+   "state": "RS",
+   "level": 2,
+   "name": "Gauchão A2",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Aimoré",
+     "tla": "AIM",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Apafut",
+     "tla": "APA",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Bagé",
+     "tla": "BAG",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Brasil de Farroupilha",
+     "tla": "BFA",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Brasil de Pelotas",
+     "tla": "BPE",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Esportivo",
+     "tla": "ESP",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Gaúcho",
+     "tla": "GAU",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Glória",
+     "tla": "GLO",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Gramadense",
+     "tla": "GRA",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Guarani-VA",
+     "tla": "GVA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Lajeadense",
+     "tla": "LAJ",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Passo Fundo",
+     "tla": "PFU",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Pelotas",
+     "tla": "PEL",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Santa Cruz-RS",
+     "tla": "SCR",
+     "color": "#1f2937"
+    },
+    {
+     "name": "União Frederiquense",
+     "tla": "UFR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Veranópolis",
+     "tla": "VER",
+     "color": "#1f9d55"
+    }
+   ],
+   "sources": [
+    "https://fgf.com.br/noticia/fgf-divulga-tabela-detalhada-do-gauchao-serie-a2-2026",
+    "https://pt.wikipedia.org/wiki/Campeonato_Ga%C3%BAcho_de_Futebol_de_2026_-_S%C3%A9rie_A2"
+   ]
+  },
+  {
+   "state": "SC",
+   "level": 1,
+   "name": "Catarinense",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Avaí",
+     "tla": "AVA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Barra-SC",
+     "tla": "BAR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Brusque",
+     "tla": "BRU",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Camboriú",
+     "tla": "CAM",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Carlos Renaux",
+     "tla": "REN",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Chapecoense",
+     "tla": "CHA",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Concórdia",
+     "tla": "CON",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Criciúma",
+     "tla": "CRI",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Figueirense",
+     "tla": "FIG",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Joinville",
+     "tla": "JEC",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Marcílio Dias",
+     "tla": "MAR",
+     "color": "#56b4e9"
+    },
+    {
+     "name": "Santa Catarina",
+     "tla": "SCA",
+     "color": "#1d4ed8"
+    }
+   ],
+   "sources": [
+    "https://www.nsctotal.com.br/esportes/veja-a-tabela-do-campeonato-catarinense-2026",
+    "https://en.wikipedia.org/wiki/2026_Campeonato_Catarinense"
+   ]
+  },
+  {
+   "state": "SC",
+   "level": 2,
+   "name": "Catarinense Série B",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Atlético Tubarão",
+     "tla": "ATU",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Blumenau",
+     "tla": "BLU",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Caravaggio",
+     "tla": "CAR",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Fluminense-SC",
+     "tla": "FLU",
+     "color": "#7a1f2b"
+    },
+    {
+     "name": "Guarani de Palhoça",
+     "tla": "GPA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Hercílio Luz",
+     "tla": "HER",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Jaraguá",
+     "tla": "JAR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Juventus-SC",
+     "tla": "JUV",
+     "color": "#6d28d9"
+    },
+    {
+     "name": "Metropolitano",
+     "tla": "MET",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Nação Esportes",
+     "tla": "NAC",
+     "color": "#1f9d55"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Catarinense_de_Futebol_de_2026_-_S%C3%A9rie_B"
+   ]
+  },
+  {
+   "state": "SE",
+   "level": 1,
+   "name": "Sergipano",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "América de Propriá",
+     "tla": "AMP",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Atlético Gloriense",
+     "tla": "GLO",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Confiança",
+     "tla": "CON",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Desportiva Aracaju",
+     "tla": "DES",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Dorense",
+     "tla": "DOR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Falcon",
+     "tla": "FAL",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Guarany-SE",
+     "tla": "GUA",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Itabaiana",
+     "tla": "ITA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Lagarto",
+     "tla": "LAG",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Sergipe",
+     "tla": "SER",
+     "color": "#c8102e"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Sergipano_de_Futebol_de_2026"
+   ]
+  },
+  {
+   "state": "SE",
+   "level": 2,
+   "name": "Sergipano A2",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "América de Pedrinhas",
+     "tla": "AMP",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Canindé",
+     "tla": "CAN",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Carmópolis",
+     "tla": "CAR",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Flamengo-SE",
+     "tla": "FLA",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Olímpico-SE",
+     "tla": "OLI",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Socorrense",
+     "tla": "SOC",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Barra-SE",
+     "tla": "BAR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Estanciano",
+     "tla": "EST",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Freipaulistano",
+     "tla": "FRE",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Independente-SE",
+     "tla": "IND",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Maruinense",
+     "tla": "MAR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Socorro Sport",
+     "tla": "SOS",
+     "color": "#f4c20d"
+    }
+   ],
+   "sources": [
+    "https://lagartocomoeuvejo.com.br/2026/10/09/sergipano-da-serie-a2-comeca-em-28-de-outubro-com-12-equipes/"
+   ]
+  },
+  {
+   "state": "SP",
+   "level": 1,
+   "name": "Paulistão A1",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Botafogo-SP",
+     "tla": "BOT",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Capivariano",
+     "tla": "CAP",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Corinthians",
+     "tla": "COR",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Guarani",
+     "tla": "GUA",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Mirassol",
+     "tla": "MIR",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Noroeste",
+     "tla": "NOR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Novorizontino",
+     "tla": "NOV",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Palmeiras",
+     "tla": "PAL",
+     "color": "#1f7a3a"
+    },
+    {
+     "name": "Ponte Preta",
+     "tla": "PON",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Portuguesa",
+     "tla": "POR",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Primavera-SP",
+     "tla": "PRI",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Red Bull Bragantino",
+     "tla": "RBB",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Santos",
+     "tla": "SAN",
+     "color": "#1f2937"
+    },
+    {
+     "name": "São Bernardo",
+     "tla": "SBE",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "São Paulo",
+     "tla": "SAO",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Velo Clube",
+     "tla": "VEL",
+     "color": "#c8102e"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Paulista_de_Futebol_de_2026"
+   ]
+  },
+  {
+   "state": "SP",
+   "level": 2,
+   "name": "Paulista A2",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Água Santa",
+     "tla": "AGU",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Ferroviária-SP",
+     "tla": "FER",
+     "color": "#7a1f2b"
+    },
+    {
+     "name": "Grêmio Prudente",
+     "tla": "GPR",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Inter de Limeira",
+     "tla": "INT",
+     "color": "#1f2937"
+    },
+    {
+     "name": "Ituano",
+     "tla": "ITU",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Juventus-SP",
+     "tla": "JUV",
+     "color": "#7a1f2b"
+    },
+    {
+     "name": "Linense",
+     "tla": "LIN",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Monte Azul",
+     "tla": "MAZ",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Osasco Sporting",
+     "tla": "OSA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Santo André",
+     "tla": "STA",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "São Bento",
+     "tla": "SBE",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "São José-SP",
+     "tla": "SJO",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Sertãozinho",
+     "tla": "SER",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Taubaté",
+     "tla": "TAU",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Votuporanguense",
+     "tla": "VOT",
+     "color": "#1f2937"
+    },
+    {
+     "name": "XV de Piracicaba",
+     "tla": "XVP",
+     "color": "#1f2937"
+    }
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Campeonato_Paulista_de_Futebol_de_2026_-_S%C3%A9rie_A2"
+   ]
+  },
+  {
+   "state": "TO",
+   "level": 1,
+   "name": "Tocantinense",
+   "season": 2026,
+   "clubs": [
+    {
+     "name": "Tocantinópolis",
+     "tla": "TOC",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "União-TO",
+     "tla": "UNI",
+     "color": "#c8102e"
+    },
+    {
+     "name": "Gurupi",
+     "tla": "GUR",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Capital-TO",
+     "tla": "CAP",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Araguaína",
+     "tla": "ARA",
+     "color": "#f4c20d"
+    },
+    {
+     "name": "Bela Vista-TO",
+     "tla": "BVI",
+     "color": "#1f9d55"
+    },
+    {
+     "name": "Palmas",
+     "tla": "PAL",
+     "color": "#1d4ed8"
+    },
+    {
+     "name": "Guaraí",
+     "tla": "GUA",
+     "color": "#1f9d55"
+    }
+   ],
+   "sources": [
+    "https://www.futebolinterior.com.br/campeonato/tocantinense-2026/"
+   ]
+  }
+ ]
+}

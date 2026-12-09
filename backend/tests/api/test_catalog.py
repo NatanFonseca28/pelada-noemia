@@ -184,3 +184,14 @@ async def test_serie_b_e_c_ja_vem_cadastradas_e_sorteiam(client, admin_headers):
     await confirm_all(client, admin_headers, rid, ids)
     d = (await client.post(f"/api/rounds/{rid}/draw", json={"competition": "BSC"}, headers=admin_headers)).json()
     assert len(d["teams"]) == 3 and all(t["abbr"] for t in d["teams"])
+
+
+async def test_estaduais_2026_entre_o_brasileirao_e_os_internacionais(client, admin_headers):
+    comps = (await client.get("/api/catalog/competitions", headers=admin_headers)).json()
+    codes = [c["code"] for c in comps]
+    by_code = {c["code"]: c for c in comps}
+    assert by_code["SP1"]["name"] == "Paulistão A1" and by_code["SP1"]["clubs"] == 16
+    assert by_code["RJ2"]["clubs"] == 12 and by_code["SP1"]["season"] == 2026
+    assert codes.index("BSC") < codes.index("AC1") < codes.index("TO1")
+    clubs = (await client.get("/api/catalog/clubs?competition=RS1", headers=admin_headers)).json()
+    assert {"Grêmio", "Internacional"} <= {c["name"] for c in clubs}
