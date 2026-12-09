@@ -167,6 +167,11 @@ class DrawRequest(BaseModel):
     competition: str | None = Field(default=None, max_length=10)
 
 
+class LateAddRequest(BaseModel):
+    player_id: int
+    team_id: int
+
+
 class ChargeSet(BaseModel):
     charged: bool
 

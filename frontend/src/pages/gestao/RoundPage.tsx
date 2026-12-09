@@ -8,6 +8,7 @@ import type { Player, RoundDetail, TeamItem, TeamPlayerItem } from '@/api/types'
 import { DeleteRoundDialog } from '@/components/rounds/DeleteRoundDialog'
 import { ClubPickerDialog } from '@/components/rounds/ClubPickerDialog'
 import { GoalkeeperDialog } from '@/components/rounds/GoalkeeperDialog'
+import { LateAddButton } from '@/components/rounds/LateAddDialog'
 import { DrawHelp, DrawStatus, DrawSteps } from '@/components/rounds/DrawStatus'
 import { ShareButton } from '@/components/ShareButton'
 import { teamsText } from '@/lib/share'
@@ -349,6 +350,7 @@ function DrawPanel({ round }: { round: RoundDetail }) {
       {round.teams.length > 0 && (
         <>
           <SharedGoalkeepers players={round.shared_goalkeepers} />
+          {locked && <div className="mb-3"><LateAddButton round={round} /></div>}
           <div className={cx('grid gap-3 sm:grid-cols-2', round.teams.length >= 3 && 'lg:grid-cols-3', round.teams.length >= 4 && 'xl:grid-cols-4')}>
               {round.teams.map((t) => (
               <TeamCard key={t.id} team={t} editable={editable} onDropPlayer={drop(t)} onPlayerClick={editable ? setSelected : undefined}

@@ -558,6 +558,66 @@ class RoundService:
                                    after={"team_id": team.id, "goalkeeper": player_id})
         await self.session.commit()
 
+    async def late_add(self, round_id: int, player_id: int, team_id: int, actor: User) -> None:
+        """ADMIN põe num time, com os times já travados, alguém que chegou sem ter confirmado presença.
+
+        Confirma a presença (já marcada como presente na chamada, com diária se for diarista) e o coloca na
+        linha do time escolhido; goleiro fixo entra no gol se o time não tiver goleiro. Os empréstimos das
+        partidas ainda não encerradas são recalculados com ele.
+        """
+        rnd = await self._round(round_id)
+        ensure_open(rnd.date, actor)
+        if rnd.status != RoundStatus.TIMES_TRAVADOS:
+            raise ValidationError("Só com os times travados: antes disso, confirme a presença e ajuste os times")
+        player = await self.session.get(Player, player_id)
+        if player is None:
+            raise NotFoundError("Jogador não encontrado")
+        team = await self.session.get(Team, team_id)
+        if team is None or team.round_id != rnd.id:
+            raise NotFoundError("Time não encontrado nesta rodada")
+        current = await self.session.scalar(
+            select(TeamPlayer).where(TeamPlayer.round_id == rnd.id, TeamPlayer.player_id == player_id))
+        if current is not None:
+            other = await self.session.get(Team, current.team_id)
+            raise ValidationError(f"{player.display_name} já está no {other.name if other else 'outro time'}")
+        out = set(await self.session.scalars(select(Attendance.player_id).where(
+            Attendance.round_id == rnd.id,
+            (Attendance.checkin == "FALTOU") | (Attendance.status == AttendanceStatus.CANCELADO))))
+        members = list(await self.session.scalars(select(TeamPlayer).where(TeamPlayer.team_id == team.id)))
+        if sum(1 for tp in members if tp.player_id not in out) >= MAX_TEAM_SIZE:
+            raise ValidationError(f"O {team.name} já tem {MAX_TEAM_SIZE} jogadores presentes (5 na linha + 1 no gol)")
+
+        settings = await SettingsRepository(self.session).get_current()  # antes de criar a presença (autoflush)
+        att = await self.session.scalar(
+            select(Attendance).where(Attendance.round_id == rnd.id, Attendance.player_id == player_id))
+        before = att.status.value if att else None
+        if att is None:
+            att = Attendance(round_id=rnd.id, player_id=player_id)
+            self.session.add(att)
+        att.status = AttendanceStatus.CONFIRMADO
+        att.role = "LINHA"
+        is_gk = player.primary_position == Position.GOLEIRO_FIXO and not any(
+            tp.role == TeamRole.GOLEIRO_FIXO for tp in members)
+        if att.paid_at is None:
+            att.fee_amount = self.fee_for(player, att.role, settings.daily_fee)
+        att.checkin, att.checkin_at = "PRESENTE", datetime.now(UTC)
+        att.source = AttendanceSource.ADMIN
+        att.updated_by = actor.id
+        att.updated_at = datetime.now(UTC)
+        primary = player.primary_position.value if player.primary_position else None
+        self.session.add(TeamPlayer(
+            round_id=rnd.id, team_id=team.id, player_id=player_id,
+            assigned_position="GOLEIRO_FIXO" if is_gk else (
+                primary if primary and primary != "GOLEIRO_FIXO" else "ALA"),
+            role=TeamRole.GOLEIRO_FIXO if is_gk else TeamRole.LINHA,
+            filled_by="PRIMARIA" if primary else "SEM_POSICAO", moved_manually=True,
+        ))
+        await audit_service.record(self.session, user_id=actor.id, action="LATE_ADD", entity="round", entity_id=rnd.id,
+                                   before={"player_id": player_id, "status": before},
+                                   after={"player_id": player_id, "team_id": team.id,
+                                          "role": "GOLEIRO_FIXO" if is_gk else "LINHA"})
+        await self.session.commit()
+
     async def move(self, round_id: int, player_id: int, team_id: int | None, role: TeamRole | None,
                    actor: User) -> None:
         rnd = await self._round(round_id)

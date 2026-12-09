@@ -4,6 +4,7 @@ import type { RoundDetail } from '@/api/types'
 import { useAuth } from '@/auth/AuthProvider'
 import { Alert, Button, Card, ICON_STROKE, cx } from '@/components/ui'
 import { teamColor } from '@/lib/teamColors'
+import { LateAddButton } from './LateAddDialog'
 
 type Checkin = 'PRESENTE' | 'FALTOU' | null
 
@@ -74,6 +75,7 @@ export function CallRollPanel({ round }: { round: RoundDetail }) {
           <p className="mb-3 text-sm text-muted" aria-live="polite">
             <strong className="text-ink">{counts.PRESENTE}</strong> presentes · <strong className={cx(counts.FALTOU ? 'text-danger-ink' : 'text-ink')}>{counts.FALTOU}</strong> faltas · <strong className="text-ink">{counts.pending}</strong> não chamados
           </p>
+          {hasRole('ADMIN') && <div className="mb-3"><LateAddButton round={round} /></div>}
           {error && <div className="mb-3"><Alert>{error instanceof Error ? error.message : 'Erro ao salvar a chamada'}</Alert></div>}
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {round.teams.map((t) => (

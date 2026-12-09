@@ -5,6 +5,7 @@ from app.core.errors import NotFoundError
 from app.schemas.round import (
     AttendanceSet,
     ChargeSet,
+    LateAddRequest,
     CheckinSet,
     DrawPreviewOut,
     DrawRequest,
@@ -105,6 +106,14 @@ async def draw(round_id: int, data: DrawRequest, admin: AdminUser, session: Sess
     """Sorteia (ou refaz) os times. `num_teams` escolhe uma formação alternativa; `seed` reproduz um sorteio."""
     service = RoundService(session)
     await service.draw(round_id, data.num_teams, data.seed, admin, data.allow_short_team, data.competition)
+    return await service.detail(round_id, admin)
+
+
+@router.post("/{round_id}/late-add", response_model=RoundDetail)
+async def late_add(round_id: int, data: LateAddRequest, admin: AdminUser, session: SessionDep):
+    """Times travados: ADMIN põe num time quem chegou sem ter confirmado presença."""
+    service = RoundService(session)
+    await service.late_add(round_id, data.player_id, data.team_id, admin)
     return await service.detail(round_id, admin)
 
 

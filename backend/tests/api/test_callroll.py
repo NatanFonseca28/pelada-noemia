@@ -104,3 +104,31 @@ async def test_trocar_quem_completa_na_sumula(client, admin_headers, mesario_hea
     sheet = (await client.get(f"/api/matches/{m['id']}/events", headers=mesario_headers)).json()
     assert any(p["player_id"] == other["player_id"] for p in sheet["rosters"][str(loan["team_id"])])
     assert (await client.put(url, json=body, headers=mesario_headers)).status_code == 422  # encerrada
+
+
+async def test_admin_poe_no_time_quem_chegou_sem_confirmar(client, admin_headers, mesario_headers):
+    rid = await locked_round(client, admin_headers, 15, date="2026-12-16")  # 3 times de 5
+    r = await client.post("/api/players", json={"name": "Chegou Atrasado", "type": "DIARISTA",
+                                                "primary_position": "ATACANTE"}, headers=admin_headers)
+    late = r.json()["id"]
+    d = (await client.get(f"/api/rounds/{rid}", headers=admin_headers)).json()
+    team = d["teams"][1]
+    url = f"/api/rounds/{rid}/late-add"
+    body = {"player_id": late, "team_id": team["id"]}
+
+    assert (await client.post(url, json=body, headers=mesario_headers)).status_code == 403
+    r = await client.post(url, json=body, headers=admin_headers)
+    assert r.status_code == 200, r.text
+    d = r.json()
+    t = next(x for x in d["teams"] if x["id"] == team["id"])
+    assert any(p["player_id"] == late and p["role"] == "LINHA" for p in t["players"])
+    a = {x["player_id"]: x for x in d["attendances"]}[late]
+    assert a["checkin"] == "PRESENTE" and a["fee_amount"] is not None
+    assert d["status"] == "TIMES_TRAVADOS"
+
+    # já está num time; time cheio recusa
+    assert (await client.post(url, json=body, headers=admin_headers)).status_code == 422
+    other = (await client.post("/api/players", json={"name": "Outro Atrasado", "type": "DIARISTA"},
+                               headers=admin_headers)).json()["id"]
+    assert (await client.post(url, json={"player_id": other, "team_id": team["id"]},
+                              headers=admin_headers)).status_code == 422  # 6 presentes

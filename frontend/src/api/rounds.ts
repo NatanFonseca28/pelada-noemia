@@ -103,6 +103,9 @@ export function useRoundActions(roundId: number) {
     teamGoalkeeper: useRoundAction(roundId, ({ teamId, playerId }: { teamId: number; playerId: number | null }) =>
       api<RoundDetail>(`${base}/teams/${teamId}/goalkeeper`, { method: 'PUT', body: json({ player_id: playerId }) }),
     ),
+    lateAdd: useRoundAction(roundId, (body: { player_id: number; team_id: number }) =>
+      api<RoundDetail>(`${base}/late-add`, { method: 'POST', body: json(body) }),
+    ),
     teamClub: useRoundAction(roundId, ({ teamId, clubId }: { teamId: number; clubId: number }) =>
       api<RoundDetail>(`${base}/teams/${teamId}/club`, { method: 'PUT', body: json({ club_id: clubId }) }),
     ),
