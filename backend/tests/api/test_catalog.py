@@ -243,3 +243,21 @@ async def test_escudos_do_commons_e_reaproveitamento_da_serie_a(client, admin_he
     assert calls == []
 
     assert (await client.post("/api/catalog/sync-crests", headers=admin_headers)).status_code == 403
+
+
+async def test_superadmin_envia_escudo_que_vale_em_todos_os_campeonatos(client, admin_headers, superadmin_headers):
+    clubs = (await client.get("/api/catalog/clubs", headers=admin_headers)).json()
+    sport = [c for c in clubs if c["name"] == "Sport"]
+    assert {c["competition_code"] for c in sport} >= {"BSB", "PE1"}
+    files = {"file": ("sport.png", png(), "image/png")}
+    assert (await client.put(f"/api/catalog/clubs/{sport[0]['id']}/crest", files=files,
+                             headers=admin_headers)).status_code == 403
+    r = await client.put(f"/api/catalog/clubs/{sport[0]['id']}/crest", files=files, headers=superadmin_headers)
+    assert r.status_code == 200, r.text
+    assert r.json()["crest"].startswith("/api/media/crests/")
+    after = [c for c in (await client.get("/api/catalog/clubs", headers=admin_headers)).json() if c["name"] == "Sport"]
+    assert len({c["crest"] for c in after}) == 1 and after[0]["crest"] == r.json()["crest"]
+    assert (await client.get(after[0]["crest"])).status_code == 200
+    bad = {"file": ("x.png", b"nao e imagem", "image/png")}
+    assert (await client.put(f"/api/catalog/clubs/{sport[0]['id']}/crest", files=bad,
+                             headers=superadmin_headers)).status_code == 422

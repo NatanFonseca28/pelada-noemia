@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from fastapi import APIRouter, BackgroundTasks, status
+from fastapi import APIRouter, BackgroundTasks, File, UploadFile, status
 from pydantic import BaseModel
 
 from app.core.config import get_settings
@@ -8,6 +8,7 @@ from app.core.deps import AdminUser, SessionDep, SuperAdminUser
 from app.core.errors import ValidationError
 from app.db.session import SessionLocal
 from app.services import audit_service
+from app.services.storage import read_limited
 from app.services.team_catalog_service import TeamCatalogService
 
 router = APIRouter(prefix="/catalog", tags=["Campeonatos do sorteio"])
@@ -46,6 +47,17 @@ async def clubs(admin: AdminUser, session: SessionDep, competition: str | None =
     rows = await TeamCatalogService(session).clubs(competition)
     return [ClubOut(id=c.id, competition_code=c.competition_code, name=c.name, tla=c.tla, color=c.color,
                     crest=c.crest) for c in rows]
+
+
+@router.put("/clubs/{club_id}/crest", response_model=ClubOut)
+async def upload_crest(club_id: int, admin: SuperAdminUser, session: SessionDep, file: UploadFile = File(...)):
+    """Envia o escudo de um clube (JPG, PNG ou WEBP). Vale para o clube em todos os campeonatos."""
+    content = await read_limited(file, get_settings().max_photo_mb * 1024 * 1024, "Imagem")
+    c = await TeamCatalogService(session).set_uploaded_crest(club_id, content)
+    await audit_service.record(session, user_id=admin.id, action="CREST_UPLOAD", entity="catalog_club", entity_id=c.id,
+                               after={"name": c.name})
+    await session.commit()
+    return ClubOut(id=c.id, competition_code=c.competition_code, name=c.name, tla=c.tla, color=c.color, crest=c.crest)
 
 
 async def _sync() -> None:

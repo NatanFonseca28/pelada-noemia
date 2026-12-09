@@ -79,7 +79,7 @@ export function CallRollPanel({ round }: { round: RoundDetail }) {
             {round.teams.map((t) => (
               <div key={t.id}>
                 <p className="mb-1 flex items-center gap-2 text-sm font-semibold">
-                  <span className="h-3 w-3 rounded-full" style={{ background: teamColor(t.name, t.color) }} aria-hidden /> Time {t.name}
+                  <span className="h-3 w-3 rounded-full" style={{ background: teamColor(t.name, t.color) }} aria-hidden /> {t.name}
                 </p>
                 <ul className="divide-y divide-line/60">
                   {t.players.map((p) => row(p.player_id, p.name, p.role === 'GOLEIRO_FIXO' ? '(goleiro)' : p.role === 'REVEZAMENTO' ? '(reveza)' : undefined))}
@@ -116,7 +116,7 @@ export function CallRollPanel({ round }: { round: RoundDetail }) {
                 <span className="font-display font-semibold text-muted">Jogo {x.match_seq}</span> · {x.match_label}
                 {x.finished && <span className="ml-1 text-xs text-muted">(encerrado)</span>}
                 <span className="block">
-                  <strong>Time {x.team_name}</strong> completa com <strong>{x.player_name}</strong> (do {x.from_team_name}) no lugar de {x.replaces_name}
+                  <strong>{x.team_name}</strong> completa com <strong>{x.player_name}</strong> (do {x.from_team_name}) no lugar de {x.replaces_name}
                   {x.strength_delta != null && (
                     <span className={cx('ml-1 text-xs', Math.abs(x.strength_delta) > 0.5 ? 'text-danger-ink' : 'text-muted')}>· força {dec(x.strength_delta)}</span>
                   )}

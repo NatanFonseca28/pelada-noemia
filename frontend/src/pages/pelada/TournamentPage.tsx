@@ -143,7 +143,7 @@ function MatchCard({ match, isNext, canEdit, onEdit, onReopen, onSheet }: {
         <p key={x.player_id} className="mt-1.5 flex items-start gap-1.5 text-xs">
           <ArrowLeftRight size={14} strokeWidth={ICON_STROKE} className="mt-0.5 shrink-0 text-muted" aria-hidden />
           <span>
-            Time {x.team_id === match.home?.id ? match.home?.name : match.away?.name} completa com <strong>{x.player_name}</strong>{' '}
+            {x.team_id === match.home?.id ? match.home?.name : match.away?.name} completa com <strong>{x.player_name}</strong>{' '}
             <span className="text-muted">(do {x.from_team_name}, no lugar de {x.replaces_name})</span>
           </span>
         </p>
@@ -223,7 +223,7 @@ function SummaryCard({ tournamentId }: { tournamentId: number }) {
               {data.top_scorers.map((s) => (
                 <p key={s.player_id} className="text-lg font-semibold">
                   <Link to={`/jogadores/${s.player_id}`} className="hover:underline"><PlayerName id={s.player_id} name={s.name} /></Link>{' '}
-                  <span className="text-sm font-normal text-muted">{s.goals} gol(s) · Time {s.team_name}</span>
+                  <span className="text-sm font-normal text-muted">{s.goals} gol(s) · {s.team_name}</span>
                 </p>
               ))}
               {data.top_scorers.length > 1 || data.scorers.filter((x) => x.goals === data.top_scorers[0].goals).length > 1 ? (
@@ -306,8 +306,8 @@ function TournamentView({ t }: { t: Tournament }) {
             <TeamShield name={t.champion.name} color={t.champion.color} size={56} crestUrl={t.champion.crest_url} />
             <div className="min-w-0">
               <p className="flex items-center gap-1.5 text-sm font-medium text-accent-ink"><Trophy size={16} strokeWidth={ICON_STROKE} aria-hidden /> Campeão</p>
-              <p className="font-display text-3xl font-bold leading-tight">Time {t.champion.name}</p>
-              {t.runner_up && <p className="text-sm text-muted">Vice: Time {t.runner_up.name}</p>}
+              <p className="font-display text-3xl font-bold leading-tight">{t.champion.name}</p>
+              {t.runner_up && <p className="text-sm text-muted">Vice: {t.runner_up.name}</p>}
             </div>
           </div>
         </Card>

@@ -68,7 +68,7 @@ export function ScoreStrip({
             {/* sigla no celular; nome completo a partir de 640px */}
             <span aria-hidden className={s.fullName ? 'sm:hidden' : undefined}>{teamAbbr(team.name, team.abbr)}</span>
             {s.fullName && <span aria-hidden className="hidden sm:inline">{team.name}</span>}
-            <span className="sr-only">Time {team.name}</span>
+            <span className="sr-only">{team.name}</span>
           </>
         ) : (
           fallback ?? 'A definir'

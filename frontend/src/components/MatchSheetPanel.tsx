@@ -93,7 +93,7 @@ export function MatchSheetPanel({ match, canEdit, tieRule, onFinished }: {
       title: 'Finalizar súmula?',
       description: (
         <>
-          Placar final <strong className="tabular">Time {home.name} {sheet.home_score} × {sheet.away_score} Time {away.name}</strong>
+          Placar final <strong className="tabular">{home.name} {sheet.home_score} × {sheet.away_score} {away.name}</strong>
           {needsPens && <> (pênaltis {pens.home} × {pens.away})</>}. O resultado entra na classificação e no chaveamento.
         </>
       ),
@@ -157,7 +157,7 @@ export function MatchSheetPanel({ match, canEdit, tieRule, onFinished }: {
             style={{ '--flash': `${teamColor(t.name, t.color)}55` } as CSSProperties}
           >
             <span className="h-4 w-4 rounded-full border border-line" style={{ background: teamColor(t.name, t.color) }} />
-            <span className="mt-1 text-sm font-medium">Time {t.name}</span>
+            <span className="mt-1 text-sm font-medium">{t.name}</span>
           </div>
         ))}
         <span key={goalFx?.key ?? 0} className={cx('tabular order-2 font-display text-5xl font-extrabold', goalFx && 'anim-pop')}>
@@ -201,10 +201,10 @@ export function MatchSheetPanel({ match, canEdit, tieRule, onFinished }: {
                 <Goal size={18} strokeWidth={ICON_STROKE} aria-hidden /> Gol {t.name}
               </Button>
               <div className="grid grid-cols-3 gap-1">
-                <Button size="sm" variant="secondary" onClick={() => setStep({ kind: 'player', type: 'AMARELO', teamId: t.id })} aria-label={`Amarelo para o Time ${t.name}`}>
+                <Button size="sm" variant="secondary" onClick={() => setStep({ kind: 'player', type: 'AMARELO', teamId: t.id })} aria-label={`Amarelo para o ${t.name}`}>
                   <CardIcon color="yellow" size={16} />
                 </Button>
-                <Button size="sm" variant="secondary" onClick={() => setStep({ kind: 'player', type: 'VERMELHO', teamId: t.id })} aria-label={`Vermelho para o Time ${t.name}`}>
+                <Button size="sm" variant="secondary" onClick={() => setStep({ kind: 'player', type: 'VERMELHO', teamId: t.id })} aria-label={`Vermelho para o ${t.name}`}>
                   <CardIcon color="red" size={16} />
                 </Button>
                 <Button size="sm" variant="secondary" title="Gol contra (de um jogador deste time)" onClick={() => setStep({ kind: 'player', type: 'GOL_CONTRA', teamId: t.id })}>
@@ -219,7 +219,7 @@ export function MatchSheetPanel({ match, canEdit, tieRule, onFinished }: {
       {canEdit && step.kind === 'player' && (
         <div className="anim-page rounded-card border border-line p-3">
           <p className="mb-2 flex items-center gap-2 text-sm font-medium">
-            <EventIcon type={step.type} /> {eventLabel[step.type]} — {step.type === 'GOL_CONTRA' ? `quem fez contra (Time ${teams.find((t) => t.id === pickTeam)?.name}) a favor do Time ${opponent(pickTeam).name}?` : `quem? (Time ${teams.find((t) => t.id === pickTeam)?.name})`}
+            <EventIcon type={step.type} /> {eventLabel[step.type]} — {step.type === 'GOL_CONTRA' ? `quem fez contra (${teams.find((t) => t.id === pickTeam)?.name}) a favor do ${opponent(pickTeam).name}?` : `quem? (${teams.find((t) => t.id === pickTeam)?.name})`}
           </p>
           <div className="grid max-h-72 grid-cols-2 gap-1.5 overflow-y-auto">
             {rosterOf(pickTeam).map((p) => (
@@ -303,7 +303,7 @@ export function MatchSheetPanel({ match, canEdit, tieRule, onFinished }: {
               <div className="grid grid-cols-2 gap-3">
                 {(['home', 'away'] as const).map((side) => (
                   <label key={side} className="space-y-1">
-                    <span className="block truncate text-xs text-muted">Time {(side === 'home' ? match.home : match.away)?.name}</span>
+                    <span className="block truncate text-xs text-muted">{(side === 'home' ? match.home : match.away)?.name}</span>
                     <input
                       className="input tabular text-center font-display text-2xl font-bold"
                       type="number"

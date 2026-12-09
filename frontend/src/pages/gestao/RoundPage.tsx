@@ -119,7 +119,7 @@ function MoveDialog({
     <div className="space-y-4">
       <p className="text-sm">
         <span className="font-semibold">{player.name}</span>
-        {current ? <> está no <span className="font-medium">Time {current.name}</span>.</> : ' ainda não está em nenhum time.'}
+        {current ? <> está no <span className="font-medium">{current.name}</span>.</> : ' ainda não está em nenhum time.'}
       </p>
       {move.error && <Alert>{errorText(move.error)}</Alert>}
       <div>
@@ -129,7 +129,7 @@ function MoveDialog({
             .filter((t) => t.id !== current?.id)
             .map((t) => (
               <Button key={t.id} variant="secondary" onClick={() => run({ player_id: player.player_id, team_id: t.id })} loading={move.isPending}>
-                <span className="h-3 w-3 rounded-full border border-black/10" style={{ background: t.color }} /> Time {t.name}
+                <span className="h-3 w-3 rounded-full border border-black/10" style={{ background: t.color }} /> {t.name}
               </Button>
             ))}
         </div>
@@ -299,7 +299,7 @@ function DrawPanel({ round }: { round: RoundDetail }) {
                 {d.infos.map((i) => <li key={i}>{i}</li>)}
                 {d.substitutions.length > 0 && (
                   <li>
-                    {d.substitutions.map((sub) => `${sub.name} como ${slotPositionShort[sub.position]} no Time ${round.teams[sub.team_index]?.name ?? sub.team_index + 1} (${filledByLabel[sub.filled_by]})`).join('; ')}
+                    {d.substitutions.map((sub) => `${sub.name} como ${slotPositionShort[sub.position]} no ${round.teams[sub.team_index]?.name ?? sub.team_index + 1} (${filledByLabel[sub.filled_by]})`).join('; ')}
                   </li>
                 )}
               </ul>

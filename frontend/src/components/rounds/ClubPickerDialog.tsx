@@ -26,7 +26,7 @@ export function ClubPickerDialog({ team, teams, defaultCompetition, busy, onPick
   const list = (clubs.data ?? []).filter((c) => c.competition_code === code)
 
   return (
-    <Modal open={open} onClose={onClose} title={team ? `Clube do Time ${team.name}` : 'Clube do time'} size="lg">
+    <Modal open={open} onClose={onClose} title={team ? `Escolher clube: ${team.name}` : 'Escolher clube'} size="lg">
       {clubs.isLoading || competitions.isLoading ? (
         <Spinner />
       ) : available.length === 0 ? (
@@ -66,7 +66,7 @@ export function ClubPickerDialog({ team, teams, defaultCompetition, busy, onPick
                       {current ? (
                         <span className="block text-xs text-primary-ink">Clube atual</span>
                       ) : owner ? (
-                        <span className="block truncate text-xs text-muted">troca com Time {owner.name}</span>
+                        <span className="block truncate text-xs text-muted">troca com {owner.name}</span>
                       ) : null}
                     </span>
                   </button>

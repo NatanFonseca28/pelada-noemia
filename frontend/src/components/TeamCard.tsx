@@ -105,7 +105,7 @@ export function TeamCard({
               <TeamShield name={team.name} crestUrl={team.crest_url} size={24} />
             </span>
           )}
-          <span className="min-w-0 font-display text-[19px] font-bold leading-tight">Time {team.name}</span>
+          <span className="min-w-0 font-display text-[19px] font-bold leading-tight">{team.name}</span>
           {onChangeClub && (
             <button
               type="button"

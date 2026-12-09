@@ -23,7 +23,7 @@ export function CreateTournamentPanel({ round }: { round: RoundDetail }) {
           <p className="font-semibold">🏆 {tournament.format_name}</p>
           <p className="text-sm text-muted">
             {tournament.matches.length} jogos · {minutesText(tournament.match_seconds)} por partida
-            {tournament.champion && ` · Campeão: Time ${tournament.champion.name}`}
+            {tournament.champion && ` · Campeão: ${tournament.champion.name}`}
           </p>
         </div>
         <Link to={`/campeonato/${tournament.id}`}>

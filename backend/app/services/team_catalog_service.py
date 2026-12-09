@@ -18,12 +18,12 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
-from app.core.errors import ValidationError
+from app.core.errors import NotFoundError, ValidationError
 from app.domain.draw import TeamIdentity
 from app.domain.team_catalog import COMPETITIONS, LOCAL, club_color, club_name, club_tla, sort_order
 from app.models.catalog import CatalogClub, CatalogCompetition
 from app.models.media import MediaFile
-from app.services.storage import sanitize_image
+from app.services.storage import sanitize_image, save_photo
 
 log = logging.getLogger(__name__)
 
@@ -39,6 +39,7 @@ UNSAFE_SVG = re.compile(rb"<script|<foreignObject|\bon[a-z]+\s*=|javascript:|<if
 COMMONS_CRESTS = Path(__file__).resolve().parent.parent / "data" / "club_crests.json"
 COMMONS_FILE = "https://commons.wikimedia.org/wiki/Special:FilePath/"
 COMMONS_PAUSE = 0.5
+UPLOADED = "upload"  # crest_url de escudo enviado pelo superadmin: as sincronizações não mexem nele
 COMMONS_UA = "pelada-noemia/1.0 (https://github.com/NatanFonseca28/pelada-noemia)"
 
 Fetch = Callable[[str, dict[str, str]], Awaitable[bytes]]
@@ -164,7 +165,7 @@ class TeamCatalogService:
                     await self.session.commit()
                 continue
             title = crests.get(club.name)
-            if not title:
+            if not title or club.crest_url == UPLOADED:
                 continue
             url = f"{COMMONS_FILE}{urllib.parse.quote(title.replace(' ', '_'))}?width=256"
             if club.crest_url == url and club.crest_path:
@@ -183,6 +184,21 @@ class TeamCatalogService:
             done += 1
             await self.session.commit()
         return done
+
+    async def set_uploaded_crest(self, club_id: int, content: bytes) -> CatalogClub:
+        """Escudo enviado pelo superadmin (ex.: clube sem escudo livre). Vale para o clube em todos os campeonatos."""
+        club = await self.session.get(CatalogClub, club_id)
+        if club is None:
+            raise NotFoundError("Clube não encontrado no catálogo")
+        path = save_photo(self.session, content, folder="crests")
+        for same in await self.session.scalars(select(CatalogClub).where(CatalogClub.name == club.name)):
+            old = same.crest_path if same.crest_url == UPLOADED else None
+            same.crest_url, same.crest_path = UPLOADED, path
+            await self.session.flush()
+            await self._drop_crest(old)
+        await self.session.commit()
+        await self.session.refresh(club)
+        return club
 
     async def _crest(self, club: CatalogClub, url: str | None) -> None:
         if not url or not url.startswith(CREST_HOST):

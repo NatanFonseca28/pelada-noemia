@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { ApiError } from '@/api/client'
 import { useSaveSettings, useSettings } from '@/api/queries'
 import { useCompetitions, useSyncCatalog, useSyncCrests } from '@/api/catalog'
+import { CrestUploadSection } from '@/components/CrestUploadSection'
 import { usePageAccess } from '@/lib/pages'
 import type { KnockoutTieRule, RedCardRule, Settings, Tiebreaker, TopScorerTiebreak } from '@/api/types'
 import { Alert, Button, Card, Field, PageHeader, Spinner } from '@/components/ui'
@@ -82,6 +83,7 @@ function CatalogSection() {
           Baixar escudos dos clubes brasileiros
         </Button>
       </div>
+      <CrestUploadSection />
     </Card>
   )
 }

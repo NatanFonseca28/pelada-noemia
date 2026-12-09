@@ -19,7 +19,7 @@ export function teamsText(date: string, teams: TeamItem[], sharedGks: { name: st
   const lines = [`⚽ *Times da pelada de ${dayMonth(date)}*`, '']
   if (sharedGks.length) lines.push(`🧤 *Goleiros da pelada:* ${sharedGks.map((g) => g.name).join(', ')}`, '')
   for (const t of teams) {
-    lines.push(`*Time ${t.name}*`)
+    lines.push(`*${t.name}*`)
     for (const p of t.players) lines.push(`${p.role === 'GOLEIRO_FIXO' ? '🧤' : '•'} ${p.name}`)
     lines.push('')
   }
@@ -35,8 +35,8 @@ export function resultText(t: Tournament, summary: TournamentSummary | undefined
   const done = t.matches.filter((m) => m.status === 'ENCERRADA')
   const lines = [`🏆 *${t.champion ? 'Resultado' : 'Parcial'} da pelada de ${dayMonth(t.round_date)}*`, `_${t.format_name}_`, '']
   if (t.champion) {
-    lines.push(`🥇 Campeão: *Time ${t.champion.name}*`)
-    if (t.runner_up) lines.push(`🥈 Vice: Time ${t.runner_up.name}`)
+    lines.push(`🥇 Campeão: *${t.champion.name}*`)
+    if (t.runner_up) lines.push(`🥈 Vice: ${t.runner_up.name}`)
     lines.push('')
   }
   if (done.length) {
