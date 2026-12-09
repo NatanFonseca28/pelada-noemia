@@ -38,7 +38,8 @@ function CatalogSection() {
     <Card className="p-4">
       <h2 className="mb-1 font-display text-xl font-bold">Campeonatos do sorteio</h2>
       <p className="mb-3 text-sm text-muted">
-        Clubes e escudos do football-data.org, usados para dar nomes de times reais no sorteio. Atualize uma vez por temporada.
+        Clubes e escudos do football-data.org (Série A e campeonatos internacionais), usados para dar nomes de times reais no sorteio. Atualize uma vez por temporada.
+        Série B, Série C e estaduais vêm cadastrados no próprio app (aparecem como "cadastro do app") e não dependem deste botão.
       </p>
       {sync.error && <div className="mb-3"><Alert>{sync.error instanceof ApiError ? sync.error.message : 'Erro ao atualizar'}</Alert></div>}
       {started && <div className="mb-3"><Alert kind="info">Atualizando em segundo plano (cerca de 1 minuto e meio). A lista abaixo se atualiza sozinha.</Alert></div>}
